@@ -187,3 +187,13 @@ Each CSH3 lesson currently has five learning objectives, five original runnable 
 - CSH5 remains DRAFT / VALIDATION PENDING until the .NET 10/C# 14 validator and browser review run against its commit.
 - C# Validation #105 passed on `fa092280aecc89f8f7c36d45f52d87bac3cd45dc` for the 27 lessons present at that head (135 examples executed, 135 MCQs checked). CSH5 was not included.
 - CSH2–CSH4 were included in #105 and are now marked technically VALIDATED in the tracker; their lesson JSON status remains `draft`, pending editorial and release approval.
+
+
+## 2026-11-29 CSH5 validation and CSH6 authoring update
+
+- C# Validation #111 passed on `f02231904819537d9dbd7a4ecdf7f74ba5763fce` using .NET SDK `10.0.404` and C# `14.0`: 34 lessons, 170 examples compiled/executed, 170 MCQs checked.
+- Browser Review #1670 passed on the same head; the C# browser test covered all CSH1–CSH5 lessons and no-browser-playground behavior.
+- CSH5.1–CSH5.7 are technically validated; their JSON status remains `draft` pending editorial/release approval.
+- CSH6.1–CSH6.5 authored. W3Schools C# Output and C# User Input entries map to CSH6.1–CSH6.3; standard streams and culture-aware numeric I/O are supplemental topics.
+- W3Schools documents Console.WriteLine/Write output, Console.ReadLine input, its string return type and numeric conversion via Convert.ToInt32. Source exercise categories still require detailed reconciliation.
+- CSH6 validation and browser review are pending.
