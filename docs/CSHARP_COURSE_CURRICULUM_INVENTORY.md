@@ -305,3 +305,9 @@ Lesson status remains `draft` until all required gates are evidenced. Authored, 
 - Six English draft lessons authored with five original runnable examples and five topic-specific MCQs each.
 - CSH7.1–CSH7.5 map W3Schools Boolean, If...Else and Switch navigation topics; CSH7.6 is supplemental pattern-matching coverage.
 - .NET 10 / C# 14 execution, browser review and source-exercise reconciliation are pending for this batch.
+
+
+### CSH6 validation evidence — 2026-11-29
+- C# Validation #116 passed on commit `2a75065a5d8e29264460f2931bded32b2f941d63`: 39 lessons, 195 examples compiled/executed and 195 MCQs checked using .NET SDK 10.0.404 / C# 14.
+- Browser Review #1673 passed on the same head and covered the authored CSH1–CSH6 lessons.
+- CSH6.1–CSH6.5 are technically validated; their lesson JSON statuses remain `draft` pending editorial/release approval.
