@@ -294,3 +294,14 @@ Lesson status remains `draft` until all required gates are evidenced. Authored, 
 - CSH5.6 — Escape Sequences and Verbatim Strings
 - CSH5.7 — StringBuilder and Efficient Text Construction (supplemental .NET topic)
 - All seven lessons are English drafts with five original runnable examples and five topic-specific MCQs each. .NET validation and browser review are pending.
+
+### CSH7 authoring batch — 2026-11-29
+- CSH7.1 — Boolean Conditions and If
+- CSH7.2 — If and Else Branches
+- CSH7.3 — Else If Chains
+- CSH7.4 — Conditional Operator
+- CSH7.5 — Switch Statements and Expressions
+- CSH7.6 — Pattern Matching in Conditions (supplemental C# language feature)
+- Six English draft lessons authored with five original runnable examples and five topic-specific MCQs each.
+- CSH7.1–CSH7.5 map W3Schools Boolean, If...Else and Switch navigation topics; CSH7.6 is supplemental pattern-matching coverage.
+- .NET 10 / C# 14 execution, browser review and source-exercise reconciliation are pending for this batch.
