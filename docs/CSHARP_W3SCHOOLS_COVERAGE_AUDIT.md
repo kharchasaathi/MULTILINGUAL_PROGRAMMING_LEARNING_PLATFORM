@@ -206,3 +206,10 @@ Each CSH3 lesson currently has five learning objectives, five original runnable 
 - CSH7.6 pattern matching is supplemental C# language coverage, not an additional W3Schools navigation entry.
 - Six English draft lessons were authored with five examples and five topic-specific MCQs each. .NET 10/C# 14 execution and browser review remain pending until latest-head Actions complete.
 - Source exercise prompts still require one-to-one reconciliation; topic mapping alone does not establish exercise completion.
+
+
+## CSH6 validation evidence — 2026-11-29
+
+- C# Validation #116 and Browser Review #1673 passed on commit `2a75065a5d8e29264460f2931bded32b2f941d63`, covering 39 lessons, 195 compiled/executed examples and 195 MCQs.
+- W3Schools C# Output maps to CSH6.1; C# User Input maps to CSH6.2–CSH6.3. CSH6.4–CSH6.5 remain supplemental .NET console topics.
+- Technical validation is complete for these lesson files; detailed exercise-by-exercise reconciliation and editorial/release approval remain open.
