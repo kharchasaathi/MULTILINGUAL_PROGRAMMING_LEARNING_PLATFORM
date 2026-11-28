@@ -197,3 +197,12 @@ Each CSH3 lesson currently has five learning objectives, five original runnable 
 - CSH6.1–CSH6.5 authored. W3Schools C# Output and C# User Input entries map to CSH6.1–CSH6.3; standard streams and culture-aware numeric I/O are supplemental topics.
 - W3Schools documents Console.WriteLine/Write output, Console.ReadLine input, its string return type and numeric conversion via Convert.ToInt32. Source exercise categories still require detailed reconciliation.
 - CSH6 validation and browser review are pending.
+
+## CSH7 conditional logic mapping update — 2026-11-29
+
+- W3Schools C# Booleans now maps to CSH3.4 and CSH7.1; Boolean values and Boolean decision flow are distinguished.
+- W3Schools C# If...Else maps to CSH7.1–CSH7.4: if conditions, if/else, else-if chains and the conditional operator.
+- W3Schools C# Switch maps to CSH7.5: switch statements, case/default labels and switch expressions.
+- CSH7.6 pattern matching is supplemental C# language coverage, not an additional W3Schools navigation entry.
+- Six English draft lessons were authored with five examples and five topic-specific MCQs each. .NET 10/C# 14 execution and browser review remain pending until latest-head Actions complete.
+- Source exercise prompts still require one-to-one reconciliation; topic mapping alone does not establish exercise completion.
