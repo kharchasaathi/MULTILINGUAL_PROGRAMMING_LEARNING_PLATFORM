@@ -1,0 +1,167 @@
+{
+  "id": "csharp.csh6.4.en",
+  "courseId": "csharp",
+  "moduleId": "CSH6",
+  "topicId": "CSH6.4",
+  "title": "Standard Input, Output and Error",
+  "language": "en",
+  "status": "draft",
+  "learningObjectives": [
+    "Explain the concepts and APIs used in standard input, output and error.",
+    "Choose appropriate console I/O and formatting operations for a task.",
+    "Trace original C# examples and predict deterministic output.",
+    "Handle null, invalid input, stream and culture edge cases safely.",
+    "Build and execute .NET 10 console examples using C# 14."
+  ],
+  "prerequisites": [
+    "CSH1.5",
+    "CSH3.7",
+    "CSH5.2"
+  ],
+  "stages": {
+    "understand": {
+      "concept": "Console.In, Console.Out and Console.Error expose standard input, output and error. Standard error is intended for diagnostics and can be redirected separately from normal results.",
+      "whyItMatters": "Separating results from diagnostics makes command-line tools easier to test, redirect and compose.",
+      "analogy": "Think of a console program as a service desk: it receives information, processes it and returns a response through defined channels.",
+      "analogyLimit": "The analogy does not model operating-system streams, buffering, redirection, encoding or culture rules."
+    },
+    "explain": {
+      "narrative": "Console.In, Console.Out and Console.Error expose standard input, output and error. Standard error is intended for diagnostics and can be redirected separately from normal results.\n\nSeparating results from diagnostics makes command-line tools easier to test, redirect and compose.\n\nAll examples target .NET 10 and C# 14. Console input examples use isolated StringReader fixtures for deterministic execution.",
+      "examples": [
+        {
+          "id": "csh6.4-ex1",
+          "language": "csharp",
+          "title": "Input",
+          "code": "using System;\nusing System.IO;\nConsole.SetIn(new StringReader(\"status\\n\"));\nstring? command = Console.In.ReadLine();\nConsole.WriteLine($\"Command: {command}\");",
+          "expectedOutput": "Command: status",
+          "explanation": "Demonstrates input using .NET 10 and C# 14.",
+          "runnable": true
+        },
+        {
+          "id": "csh6.4-ex2",
+          "language": "csharp",
+          "title": "Output",
+          "code": "using System;\nConsole.Out.Write(\"Result=\");\nConsole.Out.WriteLine(42);",
+          "expectedOutput": "Result=42",
+          "explanation": "Demonstrates output using .NET 10 and C# 14.",
+          "runnable": true
+        },
+        {
+          "id": "csh6.4-ex3",
+          "language": "csharp",
+          "title": "Error capture",
+          "code": "using System;\nusing System.IO;\nTextWriter original = Console.Error;\nusing var captured = new StringWriter();\ntry { Console.SetError(captured); Console.Error.WriteLine(\"Warning\"); }\nfinally { Console.SetError(original); }\nConsole.WriteLine(captured.ToString().Trim());",
+          "expectedOutput": "Warning",
+          "explanation": "Demonstrates error capture using .NET 10 and C# 14.",
+          "runnable": true
+        },
+        {
+          "id": "csh6.4-ex4",
+          "language": "csharp",
+          "title": "Read all",
+          "code": "using System;\nusing System.IO;\nConsole.SetIn(new StringReader(\"first\\nsecond\\n\"));\nstring allText = Console.In.ReadToEnd();\nstring[] lines = allText.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);\nConsole.WriteLine($\"Lines: {lines.Length}\");",
+          "expectedOutput": "Lines: 2",
+          "explanation": "Demonstrates read all using .NET 10 and C# 14.",
+          "runnable": true
+        },
+        {
+          "id": "csh6.4-ex5",
+          "language": "csharp",
+          "title": "Restore input",
+          "code": "using System;\nusing System.IO;\nTextReader original = Console.In;\ntry { Console.SetIn(new StringReader(\"sample\\n\")); Console.WriteLine(Console.ReadLine()); }\nfinally { Console.SetIn(original); }",
+          "expectedOutput": "sample",
+          "explanation": "Demonstrates restore input using .NET 10 and C# 14.",
+          "runnable": true
+        }
+      ]
+    },
+    "practise": {
+      "guidedTask": "Create a .NET 10 console project and complete a guided standard input, output and error exercise. Predict the output, run the program and compare the actual result.",
+      "independentTask": "Build an original console utility for a learner, store or order workflow. Apply at least two concepts from Standard Input, Output and Error, handle normal and invalid/boundary cases, and document exact output.",
+      "hints": [
+        "Write a clear prompt before reading input.",
+        "Handle null, empty and whitespace-only input deliberately.",
+        "Use TryParse for untrusted numeric input and validate business ranges separately.",
+        "Use explicit culture providers for predictable numeric formats.",
+        "Keep diagnostics separate from normal output."
+      ],
+      "challenge": "Extend the utility to support redirected input or culture-specific values without mixing diagnostics into normal output.",
+      "validationCriteria": [
+        "At least five original runnable examples are included.",
+        "All examples compile and execute using .NET SDK 10 and C# 14.",
+        "Input examples use deterministic input fixtures and exact expected output.",
+        "Guided and independent practice, hints and a challenge are present.",
+        "practice.playgroundMode remains none."
+      ]
+    }
+  },
+  "practice": {
+    "playgroundMode": "none",
+    "starterCode": "",
+    "resetCode": ""
+  },
+  "assessment": {
+    "questions": [
+      {
+        "id": "csh6.4-q1",
+        "prompt": "Which property exposes standard input?",
+        "answer": "Console.In",
+        "options": [
+          "Console.In",
+          "Console.Out",
+          "Console.Error",
+          "Console.Current"
+        ],
+        "explanation": "Console.In is the standard input reader."
+      },
+      {
+        "id": "csh6.4-q2",
+        "prompt": "Where should normal results go?",
+        "answer": "Standard output",
+        "options": [
+          "Standard output",
+          "Standard error",
+          "Standard input",
+          "Debugger only"
+        ],
+        "explanation": "Standard output is intended for normal results."
+      },
+      {
+        "id": "csh6.4-q3",
+        "prompt": "What is standard error used for?",
+        "answer": "Diagnostic and error messages.",
+        "options": [
+          "Diagnostic and error messages.",
+          "Keyboard input",
+          "Normal data only",
+          "Comments"
+        ],
+        "explanation": "Standard error can be redirected separately."
+      },
+      {
+        "id": "csh6.4-q4",
+        "prompt": "Which method replaces the error writer?",
+        "answer": "Console.SetError",
+        "options": [
+          "Console.SetError",
+          "Console.SetIn",
+          "Console.ReadLine",
+          "Console.Clear"
+        ],
+        "explanation": "SetError assigns a new TextWriter."
+      },
+      {
+        "id": "csh6.4-q5",
+        "prompt": "Why separate diagnostics from normal output?",
+        "answer": "Pipelines can consume results without diagnostic text mixed in.",
+        "options": [
+          "Pipelines can consume results without diagnostic text mixed in.",
+          "It prevents compilation.",
+          "It encrypts output.",
+          "It changes C# version."
+        ],
+        "explanation": "Separate streams support command-line composition."
+      }
+    ]
+  }
+}

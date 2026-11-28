@@ -1,0 +1,167 @@
+{
+  "id": "csharp.csh6.3.en",
+  "courseId": "csharp",
+  "moduleId": "CSH6",
+  "topicId": "CSH6.3",
+  "title": "Parsing and Validating User Input",
+  "language": "en",
+  "status": "draft",
+  "learningObjectives": [
+    "Explain the concepts and APIs used in parsing and validating user input.",
+    "Choose appropriate console I/O and formatting operations for a task.",
+    "Trace original C# examples and predict deterministic output.",
+    "Handle null, invalid input, stream and culture edge cases safely.",
+    "Build and execute .NET 10 console examples using C# 14."
+  ],
+  "prerequisites": [
+    "CSH1.5",
+    "CSH3.7",
+    "CSH5.2"
+  ],
+  "stages": {
+    "understand": {
+      "concept": "ReadLine returns text. Parse and Convert can throw for invalid input; TryParse reports success or failure. Parsing success does not guarantee that a value meets business-range rules.",
+      "whyItMatters": "Safe parsing prevents ordinary input mistakes from terminating an application.",
+      "analogy": "Think of a console program as a service desk: it receives information, processes it and returns a response through defined channels.",
+      "analogyLimit": "The analogy does not model operating-system streams, buffering, redirection, encoding or culture rules."
+    },
+    "explain": {
+      "narrative": "ReadLine returns text. Parse and Convert can throw for invalid input; TryParse reports success or failure. Parsing success does not guarantee that a value meets business-range rules.\n\nSafe parsing prevents ordinary input mistakes from terminating an application.\n\nAll examples target .NET 10 and C# 14. Console input examples use isolated StringReader fixtures for deterministic execution.",
+      "examples": [
+        {
+          "id": "csh6.3-ex1",
+          "language": "csharp",
+          "title": "Parse",
+          "code": "using System;\nusing System.IO;\nConsole.SetIn(new StringReader(\"21\\n\"));\nstring? text = Console.ReadLine();\nint age = int.Parse(text!);\nConsole.WriteLine(age + 1);",
+          "expectedOutput": "22",
+          "explanation": "Demonstrates parse using .NET 10 and C# 14.",
+          "runnable": true
+        },
+        {
+          "id": "csh6.3-ex2",
+          "language": "csharp",
+          "title": "TryParse",
+          "code": "using System;\nusing System.IO;\nConsole.SetIn(new StringReader(\"twenty\\n\"));\nstring? text = Console.ReadLine();\nif (int.TryParse(text, out int age)) Console.WriteLine($\"Age: {age}\");\nelse Console.WriteLine(\"Enter a whole number.\");",
+          "expectedOutput": "Enter a whole number.",
+          "explanation": "Demonstrates tryparse using .NET 10 and C# 14.",
+          "runnable": true
+        },
+        {
+          "id": "csh6.3-ex3",
+          "language": "csharp",
+          "title": "Range",
+          "code": "using System;\nusing System.IO;\nConsole.SetIn(new StringReader(\"135\\n\"));\nstring? text = Console.ReadLine();\nif (int.TryParse(text, out int age) && age >= 0 && age <= 120) Console.WriteLine(\"Age accepted.\");\nelse Console.WriteLine(\"Age must be between 0 and 120.\");",
+          "expectedOutput": "Age must be between 0 and 120.",
+          "explanation": "Demonstrates range using .NET 10 and C# 14.",
+          "runnable": true
+        },
+        {
+          "id": "csh6.3-ex4",
+          "language": "csharp",
+          "title": "Decimal",
+          "code": "using System;\nusing System.IO;\nusing System.Globalization;\nConsole.SetIn(new StringReader(\"1250.5\\n\"));\nstring? text = Console.ReadLine();\nif (decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal amount)) Console.WriteLine(amount.ToString(\"F2\", CultureInfo.InvariantCulture));\nelse Console.WriteLine(\"Invalid amount.\");",
+          "expectedOutput": "1250.50",
+          "explanation": "Demonstrates decimal using .NET 10 and C# 14.",
+          "runnable": true
+        },
+        {
+          "id": "csh6.3-ex5",
+          "language": "csharp",
+          "title": "Convert",
+          "code": "using System;\nusing System.IO;\nConsole.SetIn(new StringReader(\"7\\n\"));\nstring? text = Console.ReadLine();\nint quantity = Convert.ToInt32(text);\nConsole.WriteLine(quantity * 3);",
+          "expectedOutput": "21",
+          "explanation": "Demonstrates convert using .NET 10 and C# 14.",
+          "runnable": true
+        }
+      ]
+    },
+    "practise": {
+      "guidedTask": "Create a .NET 10 console project and complete a guided parsing and validating user input exercise. Predict the output, run the program and compare the actual result.",
+      "independentTask": "Build an original console utility for a learner, store or order workflow. Apply at least two concepts from Parsing and Validating User Input, handle normal and invalid/boundary cases, and document exact output.",
+      "hints": [
+        "Write a clear prompt before reading input.",
+        "Handle null, empty and whitespace-only input deliberately.",
+        "Use TryParse for untrusted numeric input and validate business ranges separately.",
+        "Use explicit culture providers for predictable numeric formats.",
+        "Keep diagnostics separate from normal output."
+      ],
+      "challenge": "Extend the utility to support redirected input or culture-specific values without mixing diagnostics into normal output.",
+      "validationCriteria": [
+        "At least five original runnable examples are included.",
+        "All examples compile and execute using .NET SDK 10 and C# 14.",
+        "Input examples use deterministic input fixtures and exact expected output.",
+        "Guided and independent practice, hints and a challenge are present.",
+        "practice.playgroundMode remains none."
+      ]
+    }
+  },
+  "practice": {
+    "playgroundMode": "none",
+    "starterCode": "",
+    "resetCode": ""
+  },
+  "assessment": {
+    "questions": [
+      {
+        "id": "csh6.3-q1",
+        "prompt": "What type does ReadLine return?",
+        "answer": "string?",
+        "options": [
+          "string?",
+          "int",
+          "decimal",
+          "bool"
+        ],
+        "explanation": "ReadLine returns text or null at EOF."
+      },
+      {
+        "id": "csh6.3-q2",
+        "prompt": "What does int.TryParse return?",
+        "answer": "A Boolean indicating whether parsing succeeded.",
+        "options": [
+          "A Boolean indicating whether parsing succeeded.",
+          "The number only",
+          "A FormatException every time",
+          "A string"
+        ],
+        "explanation": "The parsed result is placed in an out variable."
+      },
+      {
+        "id": "csh6.3-q3",
+        "prompt": "What can int.Parse do with invalid text?",
+        "answer": "Throw a FormatException.",
+        "options": [
+          "Throw a FormatException.",
+          "Return false",
+          "Return zero",
+          "Trim the text"
+        ],
+        "explanation": "Parse throws when input is invalid."
+      },
+      {
+        "id": "csh6.3-q4",
+        "prompt": "Why validate a range after parsing?",
+        "answer": "A valid number may still violate application rules.",
+        "options": [
+          "A valid number may still violate application rules.",
+          "TryParse never succeeds.",
+          "Ranges encode strings.",
+          "To convert to text."
+        ],
+        "explanation": "Conversion and business validation are separate."
+      },
+      {
+        "id": "csh6.3-q5",
+        "prompt": "When is a culture provider useful?",
+        "answer": "When numeric text must follow a defined decimal and grouping convention.",
+        "options": [
+          "When numeric text must follow a defined decimal and grouping convention.",
+          "When reading comments",
+          "When checking array length",
+          "When declaring classes"
+        ],
+        "explanation": "Providers make parsing predictable."
+      }
+    ]
+  }
+}
