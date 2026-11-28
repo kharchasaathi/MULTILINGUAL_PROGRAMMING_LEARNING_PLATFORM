@@ -4,7 +4,7 @@
 - Working branch: `feature/csharp-course-foundation`
 - Release base: `release/v1-frontend`
 - Authoring language: English first; Telugu deferred until English review and technical validation are complete.
-- Status: IN_PROGRESS — twenty-seven English draft lesson files (CSH1.1–CSH1.6, CSH2.1–CSH2.6, CSH3.1–CSH3.8 and CSH4.1–CSH4.7) are registered in the working-branch curriculum index and progress tracker. C# Validation #104 passed on head e656b2a9daa54e62d9397d3b5ddbbc1a20fe74e7, executing all 135 examples across the 27 registered lessons with expected-output checks; Browser Review #1666 passed on the same head. All lesson files remain draft pending editorial and release approval.
+- Status: IN_PROGRESS — thirty-four English draft lesson files (CSH1.1–CSH1.6, CSH2.1–CSH2.6, CSH3.1–CSH3.8, CSH4.1–CSH4.7 and CSH5.1–CSH5.7) are registered in the working-branch curriculum index and progress tracker. C# Validation #105 passed on fa092280aecc89f8f7c36d45f52d87bac3cd45dc for the 27 lessons present at that head (135 examples executed, 135 MCQs checked under .NET 10/C# 14). Browser Review #1666 passed on e656b2a9. CSH5 is newly authored and awaits validation. All lesson files remain draft pending editorial and release approval.
 - Planned scope: 20 chapters, 148 lesson topics.
 - W3Schools primary coverage baseline: 36 syllabus navigation entries (including HOME) and 53 exercise categories, checked 2026-11-25.
 - Technical reference: Microsoft Learn C# documentation and language specification.
@@ -276,3 +276,13 @@ Lesson status remains `draft` until all required gates are evidenced. Authored, 
 - W3Schools C# Operators and C# Math entries map to the new CSH4 lessons; full lesson validation and browser review are pending.
 - Latest confirmed C# Validation #79 and Browser Review #1657 passed on commit `3f022d17a2132cbe706d163576152392c3062350` for the prior 20-lesson head. CSH4 content is newer and must not be marked validated until new CI runs pass.
 - PR #266 remains Draft/Open; no merge or production deployment has been performed or authorized.
+
+### CSH5 authoring batch — 2026-11-29
+- CSH5.1 — String Fundamentals
+- CSH5.2 — String Concatenation and Interpolation
+- CSH5.3 — Accessing Characters and Substrings
+- CSH5.4 — Searching and Comparing Strings
+- CSH5.5 — String Methods and Immutability
+- CSH5.6 — Escape Sequences and Verbatim Strings
+- CSH5.7 — StringBuilder and Efficient Text Construction (supplemental .NET topic)
+- All seven lessons are English drafts with five original runnable examples and five topic-specific MCQs each. .NET validation and browser review are pending.

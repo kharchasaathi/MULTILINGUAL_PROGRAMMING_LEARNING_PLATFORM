@@ -177,3 +177,13 @@ Each CSH3 lesson currently has five learning objectives, five original runnable 
 - CSH4.1–CSH4.6 map the W3Schools C# Operators syllabus entry to arithmetic, assignment, comparison, logical, bitwise/shift and conditional/null operator lessons.
 - CSH4.7 maps the W3Schools C# Math entry to Math class and numeric operations.
 - These are authored English draft lessons; compilation/execution, browser review, editorial review and release remain separate pending gates.
+
+
+## CSH5 authoring update — 2026-11-29
+
+- W3Schools C# Strings (`https://www.w3schools.com/cs/cs_strings.php`) is mapped to CSH5.1–CSH5.6: fundamentals, concatenation/interpolation, accessing, searching/comparing, string methods, and special/verbatim/raw literals.
+- CSH5.7 StringBuilder is supplemental .NET text-construction coverage, not a separate W3Schools navigation topic.
+- Seven original English drafts were authored with five runnable examples, expected outputs and explanations, guided/independent practice, hints, challenges and five unique MCQs each.
+- CSH5 remains DRAFT / VALIDATION PENDING until the .NET 10/C# 14 validator and browser review run against its commit.
+- C# Validation #105 passed on `fa092280aecc89f8f7c36d45f52d87bac3cd45dc` for the 27 lessons present at that head (135 examples executed, 135 MCQs checked). CSH5 was not included.
+- CSH2–CSH4 were included in #105 and are now marked technically VALIDATED in the tracker; their lesson JSON status remains `draft`, pending editorial and release approval.
