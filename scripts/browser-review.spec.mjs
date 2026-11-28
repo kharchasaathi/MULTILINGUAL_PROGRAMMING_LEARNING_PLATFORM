@@ -108,6 +108,7 @@ test("all authored CSH1 through CSH6 lessons load through the C# curriculum and 
   await page.locator('[data-course-nav="csharp"]').click();
   const dialog = page.locator("#lessonDialog");
   await expect(dialog).toBeVisible();
+  // Keep the CSH7 conditional-logic batch in the same full-course renderer contract.
   for (const topicId of ["CSH1.1", "CSH1.2", "CSH1.3", "CSH1.4", "CSH1.5", "CSH1.6", "CSH2.1", "CSH2.2", "CSH2.3", "CSH2.4", "CSH2.5", "CSH2.6", "CSH3.1", "CSH3.2", "CSH3.3", "CSH3.4", "CSH3.5", "CSH3.6", "CSH3.7", "CSH3.8", "CSH4.1", "CSH4.2", "CSH4.3", "CSH4.4", "CSH4.5", "CSH4.6", "CSH4.7", "CSH5.1", "CSH5.2", "CSH5.3", "CSH5.4", "CSH5.5", "CSH5.6", "CSH5.7", "CSH6.1", "CSH6.2", "CSH6.3", "CSH6.4", "CSH6.5", "CSH7.1", "CSH7.2", "CSH7.3", "CSH7.4", "CSH7.5", "CSH7.6"]) {
     await dialog.locator(`[data-topic-id="${topicId}"]`).click();
     await expect(dialog.locator(".lesson-template-title")).toContainText(topicId);
