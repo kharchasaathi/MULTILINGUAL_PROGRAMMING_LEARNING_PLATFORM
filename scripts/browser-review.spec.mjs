@@ -102,13 +102,13 @@ test("lesson practice links close the dialog and navigate to the playground", as
   await expect(page.frameLocator("#previewFrame").locator("p")).toHaveText("Named and hexadecimal colours");
 });
 
-test("all CSH2 and CSH3 lessons load through the C# curriculum and render without a browser playground", async ({ page }) => {
+test("all authored CSH1 through CSH5 lessons load through the C# curriculum and render without a browser playground", async ({ page }) => {
   await page.goto(baseURL, { waitUntil: "domcontentloaded" });
   await waitForCurriculum(page);
   await page.locator('[data-course-nav="csharp"]').click();
   const dialog = page.locator("#lessonDialog");
   await expect(dialog).toBeVisible();
-  for (const topicId of ["CSH2.1", "CSH2.2", "CSH2.3", "CSH2.4", "CSH2.5", "CSH2.6", "CSH3.1", "CSH3.2", "CSH3.3", "CSH3.4", "CSH3.5", "CSH3.6", "CSH3.7", "CSH3.8"]) {
+  for (const topicId of ["CSH1.1", "CSH1.2", "CSH1.3", "CSH1.4", "CSH1.5", "CSH1.6", "CSH2.1", "CSH2.2", "CSH2.3", "CSH2.4", "CSH2.5", "CSH2.6", "CSH3.1", "CSH3.2", "CSH3.3", "CSH3.4", "CSH3.5", "CSH3.6", "CSH3.7", "CSH3.8", "CSH4.1", "CSH4.2", "CSH4.3", "CSH4.4", "CSH4.5", "CSH4.6", "CSH4.7", "CSH5.1", "CSH5.2", "CSH5.3", "CSH5.4", "CSH5.5", "CSH5.6", "CSH5.7"]) {
     await dialog.locator(`[data-topic-id="${topicId}"]`).click();
     await expect(dialog.locator(".lesson-template-title")).toContainText(topicId);
     const response = await page.request.get(`${baseURL}/content/en/csharp/${topicId}.json`);
