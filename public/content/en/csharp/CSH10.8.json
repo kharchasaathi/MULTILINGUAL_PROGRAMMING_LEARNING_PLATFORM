@@ -1,0 +1,168 @@
+{
+  "id": "csharp.csh10.8.en",
+  "courseId": "csharp",
+  "moduleId": "CSH10",
+  "topicId": "CSH10.8",
+  "title": "Optional Parameters and API Design",
+  "language": "en",
+  "status": "draft",
+  "learningObjectives": [
+    "Explain the purpose and behaviour of optional parameters and api design in C#.",
+    "Read and write method declarations and calls with correct signatures.",
+    "Trace how arguments, parameters and return values flow through a program.",
+    "Select appropriate method features for reusable and maintainable code.",
+    "Build and execute original .NET 10 console examples using C# 14."
+  ],
+  "prerequisites": [
+    "CSH10.2",
+    "CSH10.3",
+    "CSH10.5"
+  ],
+  "stages": {
+    "understand": {
+      "concept": "Optional parameters let a method expose common behaviour with defaults while allowing callers to customize selected settings. API design should keep required inputs clear, choose stable and unsurprising defaults, avoid ambiguous overloads, and consider that optional argument default values are embedded by the compiler at the call site.",
+      "whyItMatters": "Well-designed method signatures make libraries easier to adopt and evolve. Clear optional settings can reduce overload count while preserving simple calls for common use cases.",
+      "analogy": "A good API is like a well-designed order form: essential fields are required, sensible defaults save time, and optional choices are clearly labelled.",
+      "analogyLimit": "Changing an optional parameter's default value in a library does not automatically update already compiled callers, because the default is supplied at the call site. Public APIs may need recompilation or a deliberate versioning strategy when defaults change."
+    },
+    "explain": {
+      "narrative": "Optional parameters let a method expose common behaviour with defaults while allowing callers to customize selected settings. API design should keep required inputs clear, choose stable and unsurprising defaults, avoid ambiguous overloads, and consider that optional argument default values are embedded by the compiler at the call site.\n\nWell-designed method signatures make libraries easier to adopt and evolve. Clear optional settings can reduce overload count while preserving simple calls for common use cases.\n\nTechnical baseline: .NET 10, target framework net10.0 and C# language version 14.0. Examples are standalone console programs with explicit Main methods, deterministic inputs and exact expected output. Method signatures, argument flow and return behaviour are explained in each example.",
+      "examples": [
+        {
+          "id": "csh10.8-ex1",
+          "language": "csharp",
+          "title": "Provide a stable default",
+          "code": "using System;\nclass Program\n{\n    static void Main() { PrintMessage(\"System ready\"); PrintMessage(\"System ready\", true); }\n    static void PrintMessage(string message, bool uppercase = false) { Console.WriteLine(uppercase ? message.ToUpperInvariant() : message); }\n}",
+          "expectedOutput": "System ready\nSYSTEM READY",
+          "explanation": "The default keeps the common call short, while a named option can request uppercase output.",
+          "runnable": true
+        },
+        {
+          "id": "csh10.8-ex2",
+          "language": "csharp",
+          "title": "Use a named optional setting",
+          "code": "using System;\nclass Program\n{\n    static void Main() { CreateSummary(\"April\", includeTotal: true); }\n    static void CreateSummary(string month, bool includeTotal = false) { Console.WriteLine(includeTotal ? $\"{month}: total included\" : $\"{month}: detail only\"); }\n}",
+          "expectedOutput": "April: total included",
+          "explanation": "The named argument makes the optional setting explicit at the call site.",
+          "runnable": true
+        },
+        {
+          "id": "csh10.8-ex3",
+          "language": "csharp",
+          "title": "Use a compile-time constant default",
+          "code": "using System;\nclass Program\n{\n    static void Main() { ShowLimit(); ShowLimit(25); }\n    static void ShowLimit(int limit = 10) { Console.WriteLine(limit); }\n}",
+          "expectedOutput": "10\n25",
+          "explanation": "The optional parameter uses a constant default value, and callers may override it.",
+          "runnable": true
+        },
+        {
+          "id": "csh10.8-ex4",
+          "language": "csharp",
+          "title": "Prefer a clear signature over many confusing flags",
+          "code": "using System;\nclass Program\n{\n    static void Main() { PrintReceipt(\"INV-7\", showTax: true); }\n    static void PrintReceipt(string invoiceId, bool showTax = false) { Console.WriteLine(showTax ? $\"{invoiceId}: tax shown\" : $\"{invoiceId}: tax hidden\"); }\n}",
+          "expectedOutput": "INV-7: tax shown",
+          "explanation": "The method exposes one clearly named optional behaviour rather than several unexplained positional Boolean arguments.",
+          "runnable": true
+        },
+        {
+          "id": "csh10.8-ex5",
+          "language": "csharp",
+          "title": "Keep required parameters first",
+          "code": "using System;\nclass Program\n{\n    static void Main() { SendNotice(\"Asha\", \"Payment received\"); SendNotice(\"Ravi\", \"Order shipped\", \"SMS\"); }\n    static void SendNotice(string recipient, string message, string channel = \"Email\") { Console.WriteLine($\"{channel} to {recipient}: {message}\"); }\n}",
+          "expectedOutput": "Email to Asha: Payment received\nSMS to Ravi: Order shipped",
+          "explanation": "The required recipient and message appear first. The optional channel follows and has a predictable default.",
+          "runnable": true
+        }
+      ]
+    },
+    "practise": {
+      "guidedTask": "Design a method with two required parameters and one optional setting. Call it with the default and with a named override.",
+      "independentTask": "Design a small notification API with required recipient and message values plus one optional delivery channel. Explain your default choice and how callers can override it.",
+      "hints": [
+        "Keep essential information in required parameters.",
+        "Choose a default that is safe and unsurprising for most callers.",
+        "Name optional parameters clearly so named arguments read naturally.",
+        "Avoid multiple optional Boolean flags that make calls hard to understand.",
+        "Remember that optional argument defaults are supplied at the call site by the compiler."
+      ],
+      "challenge": "Propose a versioning plan for a public library method whose optional default needs to change. Explain why existing compiled callers may continue using the previous default.",
+      "validationCriteria": [
+        "At least five original runnable examples are included with exact expected output.",
+        "All examples compile and execute using .NET SDK 10 and C# 14.",
+        "Method declarations, calls, parameter modifiers and return behaviour are technically accurate.",
+        "Guided and independent practice, progressive hints and a challenge are present.",
+        "At least five topic-specific MCQs have unique IDs and answer explanations.",
+        "practice.playgroundMode remains none."
+      ]
+    }
+  },
+  "practice": {
+    "playgroundMode": "none",
+    "starterCode": "",
+    "resetCode": ""
+  },
+  "assessment": {
+    "questions": [
+      {
+        "id": "csh10.8-q1",
+        "prompt": "What is a good default value for an API parameter?",
+        "answer": "A predictable value suitable for the common case",
+        "options": [
+          "A predictable value suitable for the common case",
+          "A random value on every call",
+          "A value that changes the method name",
+          "A value that makes required inputs optional"
+        ],
+        "explanation": "A stable default makes the common call simple and predictable."
+      },
+      {
+        "id": "csh10.8-q2",
+        "prompt": "Where are optional argument default values supplied for a call?",
+        "answer": "At the call site by the compiler",
+        "options": [
+          "At the call site by the compiler",
+          "Only by the runtime after the method starts",
+          "From the user's operating system",
+          "From the method's local variables"
+        ],
+        "explanation": "Optional argument values are generally embedded into compiled call sites."
+      },
+      {
+        "id": "csh10.8-q3",
+        "prompt": "What can happen when a library changes an optional parameter default?",
+        "answer": "Already compiled callers may keep the old default",
+        "options": [
+          "Already compiled callers may keep the old default",
+          "Every existing application updates automatically",
+          "The method becomes an overload",
+          "The parameter becomes required"
+        ],
+        "explanation": "The default is substituted at the caller compilation site."
+      },
+      {
+        "id": "csh10.8-q4",
+        "prompt": "Which signature design is generally clearer?",
+        "answer": "Required parameters first, then clearly named optional settings",
+        "options": [
+          "Required parameters first, then clearly named optional settings",
+          "Many positional Boolean parameters without names",
+          "All parameters optional with unclear defaults",
+          "Changing parameter names on every release"
+        ],
+        "explanation": "Required inputs and stable optional settings make APIs easier to understand."
+      },
+      {
+        "id": "csh10.8-q5",
+        "prompt": "Why avoid too many optional Boolean flags?",
+        "answer": "Calls can become difficult to read and understand",
+        "options": [
+          "Calls can become difficult to read and understand",
+          "Booleans cannot be optional",
+          "Methods cannot accept bool parameters",
+          "The compiler removes all flags"
+        ],
+        "explanation": "Many flags can obscure the meaning of a call and suggest a clearer type or separate methods."
+      }
+    ]
+  }
+}

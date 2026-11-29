@@ -38,7 +38,8 @@
     cpp: ["C++ Programming", "MODERN SYSTEMS & OBJECT-ORIENTED PROGRAMMING", "Learn modern C++ fundamentals, classes, templates, standard-library tools and safe resource management.", "C++"],
     python: ["Python Programming", "GENERAL-PURPOSE PROGRAMMING", "Learn Python fundamentals, automation, data handling, object-oriented programming and practical application development.", "PY"],
     sql: ["SQL Programming", "RELATIONAL DATABASES", "Learn relational database concepts, write SQL queries and design reliable data structures.", "SQL"],
-    java: ["Java Programming", "JAVA FUNDAMENTALS & OBJECT-ORIENTED PROGRAMMING", "Learn Java syntax, object-oriented programming, collections, exceptions, threads and file handling.", "JAVA"]
+    java: ["Java Programming", "JAVA FUNDAMENTALS & OBJECT-ORIENTED PROGRAMMING", "Learn Java syntax, object-oriented programming, collections, exceptions, threads and file handling.", "JAVA"],
+    csharp: ["C# Programming — Foundation (In Progress)", "C# FUNDAMENTALS & .NET BASICS", "Study C# and .NET setup, variables, data types, operators, strings, console input/output and conditional logic. More modules are being added.", "C#"]
   };
 
   function renderCourseCards() {
@@ -199,7 +200,12 @@
       }
     }
 const link = $(".lesson-practice-link", container);
-    if (link && lesson.courseId === "java") {
+    if (link && lesson.courseId === "csharp") {
+      const note = document.createElement("p");
+      note.className = "lesson-practice-note";
+      note.textContent = "C# examples are compiled and executed with the .NET 10 SDK. Practise in a local .NET project; C# does not use the browser playground.";
+      link.replaceWith(note);
+    } else if (link && lesson.courseId === "java") {
       const javaExample = examples.find(example => typeof example.code === "string" && example.code.trim());
       if (javaExample) {
         const javaState = { language: "java", code: javaExample.code, stdin: "" };

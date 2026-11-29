@@ -1,0 +1,169 @@
+{
+  "id": "csharp.csh10.6.en",
+  "courseId": "csharp",
+  "moduleId": "CSH10",
+  "topicId": "CSH10.6",
+  "title": "Value, ref, out and in Parameters",
+  "language": "en",
+  "status": "draft",
+  "learningObjectives": [
+    "Explain the purpose and behaviour of value, ref, out and in parameters in C#.",
+    "Read and write method declarations and calls with correct signatures.",
+    "Trace how arguments, parameters and return values flow through a program.",
+    "Select appropriate method features for reusable and maintainable code.",
+    "Build and execute original .NET 10 console examples using C# 14."
+  ],
+  "prerequisites": [
+    "CSH10.1",
+    "CSH10.2",
+    "CSH10.4",
+    "CSH2.1"
+  ],
+  "stages": {
+    "understand": {
+      "concept": "By default, C# passes arguments by value. The ref modifier passes a variable by reference so the method can read and modify the caller's variable. The out modifier passes a variable by reference for the method to assign before returning. The in modifier passes a variable by readonly reference so the method can read it without assigning through that parameter.",
+      "whyItMatters": "These parameter modifiers make data-flow intent explicit, support multiple outputs and can avoid copying larger value types when appropriate.",
+      "analogy": "A value parameter is a photocopy; ref is access to the original document; out is a blank result form the method must complete; in is a read-only view of the original.",
+      "analogyLimit": "ref and out arguments must be definitely assigned before the call; an out parameter must be assigned on every normal return path. An in parameter cannot be assigned through that parameter inside the method."
+    },
+    "explain": {
+      "narrative": "By default, C# passes arguments by value. The ref modifier passes a variable by reference so the method can read and modify the caller's variable. The out modifier passes a variable by reference for the method to assign before returning. The in modifier passes a variable by readonly reference so the method can read it without assigning through that parameter.\n\nThese parameter modifiers make data-flow intent explicit, support multiple outputs and can avoid copying larger value types when appropriate.\n\nTechnical baseline: .NET 10, target framework net10.0 and C# language version 14.0. Examples are standalone console programs with explicit Main methods, deterministic inputs and exact expected output. Method signatures, argument flow and return behaviour are explained in each example.",
+      "examples": [
+        {
+          "id": "csh10.6-ex1",
+          "language": "csharp",
+          "title": "Default value passing does not update caller",
+          "code": "using System;\nclass Program\n{\n    static void Main() { int number = 10; Increase(number); Console.WriteLine(number); }\n    static void Increase(int value) { value += 5; }\n}",
+          "expectedOutput": "10",
+          "explanation": "The method changes its local value parameter copy, leaving number in Main unchanged.",
+          "runnable": true
+        },
+        {
+          "id": "csh10.6-ex2",
+          "language": "csharp",
+          "title": "Use ref to update caller variable",
+          "code": "using System;\nclass Program\n{\n    static void Main() { int balance = 100; AddBonus(ref balance); Console.WriteLine(balance); }\n    static void AddBonus(ref int amount) { amount += 20; }\n}",
+          "expectedOutput": "120",
+          "explanation": "The ref parameter aliases the caller's variable, so the update is visible after the call.",
+          "runnable": true
+        },
+        {
+          "id": "csh10.6-ex3",
+          "language": "csharp",
+          "title": "Use out to return a parsed value",
+          "code": "using System;\nclass Program\n{\n    static void Main() { bool ok = int.TryParse(\"42\", out int number); Console.WriteLine($\"{ok}: {number}\"); }\n}",
+          "expectedOutput": "True: 42",
+          "explanation": "The out variable receives the parsed result. The method must assign the out parameter before it returns.",
+          "runnable": true
+        },
+        {
+          "id": "csh10.6-ex4",
+          "language": "csharp",
+          "title": "Return two results with out",
+          "code": "using System;\nclass Program\n{\n    static void Main() { SplitTotal(17, out int tens, out int ones); Console.WriteLine($\"{tens}, {ones}\"); }\n    static void SplitTotal(int value, out int tens, out int ones) { tens = value / 10; ones = value % 10; }\n}",
+          "expectedOutput": "1, 7",
+          "explanation": "The method assigns both out parameters, allowing it to provide two values in addition to its return value.",
+          "runnable": true
+        },
+        {
+          "id": "csh10.6-ex5",
+          "language": "csharp",
+          "title": "Use in for readonly reference",
+          "code": "using System;\nclass Program\n{\n    static void Main() { decimal price = 125.50m; ShowPrice(in price); }\n    static void ShowPrice(in decimal amount) { Console.WriteLine(amount.ToString(\"F2\", System.Globalization.CultureInfo.InvariantCulture)); }\n}",
+          "expectedOutput": "125.50",
+          "explanation": "The in parameter allows reading through a readonly reference and prevents assignment through amount.",
+          "runnable": true
+        }
+      ]
+    },
+    "practise": {
+      "guidedTask": "Compare a normal int parameter and a ref int parameter by calling both methods with the same variable. Record the value after each call.",
+      "independentTask": "Write a method that uses out parameters to return quotient and remainder. Validate a non-zero divisor and explain the definite-assignment requirement.",
+      "hints": [
+        "Ordinary parameters are passed by value by default.",
+        "Use ref in both the method declaration and the call.",
+        "Use out when the method must assign a result through the parameter.",
+        "Assign every out parameter before every normal return.",
+        "Use in for readonly-reference intent; do not assign through the parameter."
+      ],
+      "challenge": "Design a method that returns a success flag and two calculated values through out parameters. Explain when a result type would be clearer than several out parameters.",
+      "validationCriteria": [
+        "At least five original runnable examples are included with exact expected output.",
+        "All examples compile and execute using .NET SDK 10 and C# 14.",
+        "Method declarations, calls, parameter modifiers and return behaviour are technically accurate.",
+        "Guided and independent practice, progressive hints and a challenge are present.",
+        "At least five topic-specific MCQs have unique IDs and answer explanations.",
+        "practice.playgroundMode remains none."
+      ]
+    }
+  },
+  "practice": {
+    "playgroundMode": "none",
+    "starterCode": "",
+    "resetCode": ""
+  },
+  "assessment": {
+    "questions": [
+      {
+        "id": "csh10.6-q1",
+        "prompt": "What does ref allow a method to do?",
+        "answer": "Read and modify the caller's variable",
+        "options": [
+          "Read and modify the caller's variable",
+          "Only read a constant",
+          "Skip method execution",
+          "Create a new array"
+        ],
+        "explanation": "A ref parameter refers to the caller's variable."
+      },
+      {
+        "id": "csh10.6-q2",
+        "prompt": "What must a method do with an out parameter?",
+        "answer": "Assign it before returning normally",
+        "options": [
+          "Assign it before returning normally",
+          "Read it before assignment",
+          "Declare it as static",
+          "Return it twice"
+        ],
+        "explanation": "Definite assignment requires out parameters to receive a value before normal return."
+      },
+      {
+        "id": "csh10.6-q3",
+        "prompt": "What is the purpose of an in parameter?",
+        "answer": "Pass a readonly reference",
+        "options": [
+          "Pass a readonly reference",
+          "Always create a deep copy",
+          "Allow the method to reassign the caller variable",
+          "Make a parameter optional"
+        ],
+        "explanation": "The in modifier expresses readonly-reference parameter passing."
+      },
+      {
+        "id": "csh10.6-q4",
+        "prompt": "What happens to an ordinary int value parameter when modified?",
+        "answer": "The caller's variable remains unchanged",
+        "options": [
+          "The caller's variable remains unchanged",
+          "The caller's variable always changes",
+          "The method cannot compile",
+          "The parameter becomes an array"
+        ],
+        "explanation": "The method modifies its local copy of the integer."
+      },
+      {
+        "id": "csh10.6-q5",
+        "prompt": "Which call matches a method declared with ref int value?",
+        "answer": "Method(ref number)",
+        "options": [
+          "Method(ref number)",
+          "Method(number)",
+          "Method(out number)",
+          "Method(in number)"
+        ],
+        "explanation": "The ref modifier is required at the call site for a ref parameter."
+      }
+    ]
+  }
+}
