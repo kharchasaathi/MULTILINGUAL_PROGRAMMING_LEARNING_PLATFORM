@@ -4,7 +4,7 @@
 - Working branch: `feature/csharp-course-foundation`
 - Release base: `release/v1-frontend`
 - Authoring language: English first; Telugu deferred until English review and technical validation are complete.
-- Status: IN_PROGRESS — 52 English lesson files across CSH1.1–CSH8.7 are registered in the working-branch curriculum index and progress tracker. CSH1–CSH7 (45 lessons) passed C# Validation #144 on commit `4b996f161c8274b4acaadc90144e8c766e8143ff` and Browser Review #1689 on the same commit. CSH8.1–CSH8.7 (7 new draft lessons; 35 examples and 35 MCQs authored) have now been added and registered; validation on this new content head is pending. All lesson JSON files remain `draft` pending editorial and release approval. W3Schools exercise-by-exercise reconciliation remains open; this is a growing partial course, not the complete roadmap.
+- Status: IN_PROGRESS — 59 English lesson files across CSH1.1–CSH9.7 are registered in the working-branch curriculum index and progress tracker. CSH1–CSH7 (45 lessons) passed C# Validation #144 and Browser Review #1689 on commit `4b996f161c8274b4acaadc90144e8c766e8143ff`. CSH8.1–CSH8.7 passed C# Validation #159 and Browser Review #1695 on commit `ea1b2b303f8f50bdf88b23acf660cde3558c058a` (52 lessons, 260 examples executed and 260 MCQs checked). CSH9.1–CSH9.7 (7 new draft lessons; 35 examples and 35 MCQs authored) have now been added and registered; validation on this new content head is pending. All lesson JSON files remain `draft` pending editorial and release approval. W3Schools exercise-by-exercise reconciliation remains open; this is a growing partial course, not the complete roadmap.
 - Planned scope: 20 chapters, 148 lesson topics.
 - W3Schools primary coverage baseline: 36 syllabus navigation entries (including HOME) and 53 exercise categories, checked 2026-11-25.
 - Technical reference: Microsoft Learn C# documentation and language specification.
@@ -96,6 +96,16 @@
 - CSH9.5 — Multidimensional Arrays
 - CSH9.6 — Jagged Arrays
 - CSH9.7 — Array Copying, Ranges and Spans Overview
+
+### CSH9 authored batch — 2026-11-29
+- CSH9.1 — Array Fundamentals
+- CSH9.2 — Access and Update Array Elements
+- CSH9.3 — Loop Through Arrays
+- CSH9.4 — Search and Sort Arrays
+- CSH9.5 — Multidimensional Arrays
+- CSH9.6 — Jagged Arrays
+- CSH9.7 — Array Copying, Ranges and Spans Overview
+- Seven original lessons, 35 runnable examples and 35 topic-specific MCQs added. Current-head .NET 10 execution and browser review are pending.
 
 ### CSH10 — Methods and Program Organization
 - CSH10.1 — Defining and Calling Methods
