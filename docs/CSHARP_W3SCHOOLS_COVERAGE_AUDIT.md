@@ -29,9 +29,9 @@
 | C# Booleans | https://www.w3schools.com/cs/cs_booleans.php | CSH3.4;CSH7.1 | Boolean values and conditions. |
 | C# If...Else | https://www.w3schools.com/cs/cs_conditions.php | CSH7.1;CSH7.2;CSH7.3;CSH7.4 | if, else, else-if and shorthand conditional. |
 | C# Switch | https://www.w3schools.com/cs/cs_switch.php | CSH7.5 | Switch statements; modern switch expressions additionally in CSH7.6. |
-| C# While Loop | https://www.w3schools.com/cs/cs_while_loop.php | CSH8.1;CSH8.2 | Mapped to authored while and do-while lessons; execution/browser validation pending. |
-| C# For Loop | https://www.w3schools.com/cs/cs_for_loop.php | CSH8.3;CSH8.4 | Mapped to authored for and foreach lessons; execution/browser validation pending. |
-| C# Break/Continue | https://www.w3schools.com/cs/cs_break.php | CSH8.5 | Mapped to authored break/continue lesson; execution/browser validation pending. |
+| C# While Loop | https://www.w3schools.com/cs/cs_while_loop.php | CSH8.1;CSH8.2 | Authored lessons passed C# Validation #159 and Browser Review #1695; editorial review and detailed exercise reconciliation remain open. |
+| C# For Loop | https://www.w3schools.com/cs/cs_for_loop.php | CSH8.3;CSH8.4 | Authored lessons passed C# Validation #159 and Browser Review #1695; editorial review and detailed exercise reconciliation remain open. |
+| C# Break/Continue | https://www.w3schools.com/cs/cs_break.php | CSH8.5 | Authored lesson passed C# Validation #159 and Browser Review #1695; editorial review and detailed exercise reconciliation remain open. |
 | C# Arrays | https://www.w3schools.com/cs/cs_arrays.php | CSH9.1;CSH9.2;CSH9.3;CSH9.4;CSH9.5 | Core W3Schools array topic mapped to authored lessons covering fundamentals, element access/update, traversal, search/sort and multidimensional arrays; current-head technical validation pending. |
 | C# Methods | https://www.w3schools.com/cs/cs_methods.php | CSH10.1 | Method declaration and invocation. |
 | C# Method Parameters | https://www.w3schools.com/cs/cs_method_parameters.php | CSH10.2;CSH10.3;CSH10.4 | Parameters, default parameters, return values and named arguments. |
