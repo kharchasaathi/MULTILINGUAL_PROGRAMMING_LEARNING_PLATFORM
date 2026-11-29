@@ -32,7 +32,7 @@
 | C# While Loop | https://www.w3schools.com/cs/cs_while_loop.php | CSH8.1;CSH8.2 | Mapped to authored while and do-while lessons; execution/browser validation pending. |
 | C# For Loop | https://www.w3schools.com/cs/cs_for_loop.php | CSH8.3;CSH8.4 | Mapped to authored for and foreach lessons; execution/browser validation pending. |
 | C# Break/Continue | https://www.w3schools.com/cs/cs_break.php | CSH8.5 | Mapped to authored break/continue lesson; execution/browser validation pending. |
-| C# Arrays | https://www.w3schools.com/cs/cs_arrays.php | CSH9.1;CSH9.2;CSH9.3;CSH9.4;CSH9.5 | Array access, loops, sorting and multidimensional arrays. |
+| C# Arrays | https://www.w3schools.com/cs/cs_arrays.php | CSH9.1;CSH9.2;CSH9.3;CSH9.4;CSH9.5 | Core W3Schools array topic mapped to authored lessons covering fundamentals, element access/update, traversal, search/sort and multidimensional arrays; current-head technical validation pending. |
 | C# Methods | https://www.w3schools.com/cs/cs_methods.php | CSH10.1 | Method declaration and invocation. |
 | C# Method Parameters | https://www.w3schools.com/cs/cs_method_parameters.php | CSH10.2;CSH10.3;CSH10.4 | Parameters, default parameters, return values and named arguments. |
 | C# Method Overloading | https://www.w3schools.com/cs/cs_method_overloading.php | CSH10.5 | Overload signatures and resolution. |
@@ -222,3 +222,10 @@ Each CSH3 lesson currently has five learning objectives, five original runnable 
 - This is technical validation of the 45 authored lessons, not completion of the 20-module / 148-topic roadmap.
 - Remaining release work: author and validate CSH8–CSH20; reconcile all 53 W3Schools exercise categories against original CodeSaathi exercises; complete editorial review and release approval. Do not claim full C# syllabus completion until those gates are met.
 - All 45 lesson JSON files remain `draft`; Telugu translation remains deferred under the English-first rule.
+
+
+## Supplemental coverage beyond the W3Schools navigation syllabus
+
+- CSH9.6 — Jagged Arrays: original CodeSaathi extension for arrays of unequal-length rows; not counted as a separate W3Schools navigation entry.
+- CSH9.7 — Array Copying, Ranges and Spans Overview: original CodeSaathi extension covering reference assignment, shallow copying, range slicing and Span<T>; not counted as a separate W3Schools navigation entry.
+- Both supplemental lessons remain draft until current-head .NET 10 execution, browser review and editorial review pass.
