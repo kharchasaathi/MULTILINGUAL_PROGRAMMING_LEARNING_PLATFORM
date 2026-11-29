@@ -359,3 +359,48 @@ All such actions require a separate task, current evidence and explicit approval
 ---
 
 **End of CodeSaathi Platform Architecture Audit and Backend Foundation Proposal.**
+
+## 10. Phase 0 governance re-check — 2026-11-29
+
+This addendum records a second read-only check after PR #289 was opened. It does not change the audited release-branch baseline or authorize any configuration changes.
+
+### 10.1 Pull request and CI evidence
+
+- PR #289 remains open and in Draft state, targeting `release/v1-frontend`.
+- Current head commit at the time of re-check: `7deb04148c089be13b7c2b313498de3e4b4e35e1`.
+- GitHub reports the PR as mergeable with no merge conflict; Draft status still prevents merging.
+- The head commit's Check Runs endpoint returned `total_count: 0`.
+- The Actions workflow-runs query for the architecture branch returned `total_count: 0`.
+- Therefore no CI result exists for this documentation-only commit. Do not report it as CI-passed.
+- The PR screenshot supplied by the owner also showed no deployment.
+
+### 10.2 Branch governance evidence and limits
+
+- The repository Rulesets API returned an empty array during this re-check.
+- The branch-protection endpoint for `release/v1-frontend` returned HTTP 403 `Resource not accessible by integration`. The connected GitHub integration does not have the required administration permission for this endpoint.
+- Consequently, branch protection, required status checks, review requirements and force-push restrictions remain **unverified**. The empty rulesets response is not sufficient to prove that all branch protections are absent.
+- An owner/admin must inspect Repository Settings → Branches / Rulesets and record the effective rules for `release/v1-frontend` before any production backend work.
+
+### 10.3 OIDC workflow review
+
+The current `.github/workflows/firebase-hosting.yml` and `.github/workflows/oidc-auth-check.yml` both:
+- request `contents: read` and `id-token: write`;
+- authenticate through the Google Workload Identity Federation provider named in the workflow;
+- reference the `github-firebase-deployer` service account;
+- use `google-github-actions/auth@v2` by major-version tag rather than a reviewed immutable commit SHA.
+
+The Hosting workflow deploys only Firebase Hosting and is triggered by pushes to `release/v1-frontend` or manual `workflow_dispatch`. The OIDC check workflow is also manually dispatchable and has a path-filtered push trigger on the release branch. Neither inspected workflow declares a GitHub Actions `environment:` gate.
+
+Repository workflow source alone does **not** reveal the Google Workload Identity Provider's attribute condition, allowed repository/ref/workflow claims, service-account IAM bindings, or the service account's effective Google Cloud roles. Those must be checked in Google Cloud IAM / Workload Identity Federation by an authorized owner. Do not infer that OIDC trust is safely restricted merely because the workflow uses WIF, and do not change provider conditions or IAM bindings without a reviewed plan and explicit approval.
+
+### 10.4 Updated Phase 0 status
+
+- [x] Read-only PR state, head SHA, check runs and workflow-runs status re-checked.
+- [x] Repository rulesets endpoint queried.
+- [x] Branch-protection API limitation recorded explicitly.
+- [x] Hosting and OIDC workflow triggers, token permissions, service-account reference and absence of workflow environment gates inspected.
+- [ ] Owner/admin verifies effective branch protection and required checks in GitHub Settings.
+- [ ] Owner/admin verifies Google WIF attribute conditions and service-account IAM roles.
+- [ ] Owner/admin supplies refreshed Firebase Console and billing evidence.
+
+**Phase 0 remains incomplete.** No Firebase resources, IAM bindings, OIDC trust conditions, branch settings, secrets, release code, merge state or deployment were changed by this re-check.
