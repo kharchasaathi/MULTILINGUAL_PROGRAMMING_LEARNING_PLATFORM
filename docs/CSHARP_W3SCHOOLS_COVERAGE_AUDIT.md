@@ -236,3 +236,12 @@ Each CSH3 lesson currently has five learning objectives, five original runnable 
 - CSH10.1–CSH10.8 are registered as original English draft lessons, with 40 runnable examples and 40 topic-specific MCQs.
 - W3Schools core navigation entries for Methods, Method Parameters and Method Overloading are mapped to CSH10.1–CSH10.5; CSH10.6 and CSH10.8 add deeper parameter/API design coverage.
 - Current-head .NET 10 execution, browser review and detailed exercise-by-exercise reconciliation remain pending.
+
+
+## CSH10 current-head validation — 2026-11-29
+
+- C# Validation #215 passed on PR head `e81562f4c7b11a162a7d67c29ea7ab393e007dc3`, using .NET SDK `10.0.404` / C# 14: 67 indexed lessons, 335 examples compiled/executed and 335 MCQs checked.
+- Browser Review #1721 passed on the same head: 18/18 Playwright tests passed. The browser suite iterated every CSH1–CSH10 lesson, verified rendering and the no-browser-playground contract, and completed keyboard/accessibility checks.
+- CSH10.1–CSH10.8 are technically validated; lesson files remain `draft` pending editorial/release approval.
+- W3Schools navigation mapping is not equivalent to exercise completion. Detailed one-to-one reconciliation of all 53 exercise categories remains open and must be evidenced separately.
+- PR #266 remains Draft/Open and unmerged; production deployment has not occurred or been authorized.
