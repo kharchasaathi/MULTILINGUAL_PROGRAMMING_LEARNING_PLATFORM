@@ -102,7 +102,7 @@ test("lesson practice links close the dialog and navigate to the playground", as
   await expect(page.frameLocator("#previewFrame").locator("p")).toHaveText("Named and hexadecimal colours");
 });
 
-test("all authored CSH1 through CSH6 lessons load through the C# curriculum and render without a browser playground", async ({ page }) => {
+test("all authored CSH1 through CSH7 lessons load through the C# curriculum and render without a browser playground", async ({ page }) => {
   await page.goto(baseURL, { waitUntil: "domcontentloaded" });
   await waitForCurriculum(page);
   await page.locator('[data-course-nav="csharp"]').click();
