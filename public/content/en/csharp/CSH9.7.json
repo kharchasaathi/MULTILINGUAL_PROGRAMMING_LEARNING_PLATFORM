@@ -1,0 +1,168 @@
+{
+  "id": "csharp.csh9.7.en",
+  "courseId": "csharp",
+  "moduleId": "CSH9",
+  "topicId": "CSH9.7",
+  "title": "Array Copying, Ranges and Spans Overview",
+  "language": "en",
+  "status": "draft",
+  "learningObjectives": [
+    "Explain the structure and behaviour of array copying, ranges and spans overview in C#.",
+    "Read and write array data using correct indexes and bounds.",
+    "Choose appropriate traversal, searching, sorting or memory-access techniques.",
+    "Trace original examples and predict their exact console output.",
+    "Build and execute .NET 10 console examples using C# 14."
+  ],
+  "prerequisites": [
+    "CSH9.1",
+    "CSH9.2",
+    "CSH9.3"
+  ],
+  "stages": {
+    "understand": {
+      "concept": "Arrays are reference types, so assigning one array variable to another copies the reference rather than duplicating the elements. Array.Copy, Clone and range slicing can create separate arrays. A Span<T> provides a type-safe view over contiguous memory, often allowing a portion of an array to be accessed without allocating another array.",
+      "whyItMatters": "Understanding copying and views prevents accidental shared mutations and helps build efficient code that processes only part of a sequence.",
+      "analogy": "Assigning an array variable is like giving someone another key to the same cabinet; copying creates a separate cabinet, while a span is like a temporary window onto selected compartments.",
+      "analogyLimit": "Array.Clone and array copying are shallow for reference-type elements. A Span<T> is a stack-only ref struct and cannot be stored in ordinary heap objects or used across async suspension in the same way as a normal array. A range slice of an array creates a new array."
+    },
+    "explain": {
+      "narrative": "Arrays are reference types, so assigning one array variable to another copies the reference rather than duplicating the elements. Array.Copy, Clone and range slicing can create separate arrays. A Span<T> provides a type-safe view over contiguous memory, often allowing a portion of an array to be accessed without allocating another array.\n\nUnderstanding copying and views prevents accidental shared mutations and helps build efficient code that processes only part of a sequence.\n\nTechnical baseline: .NET 10, target framework net10.0 and C# language version 14.0. The examples use deterministic data and explicit expected output. Pay particular attention to zero-based indexing, each array's own bounds, and whether an operation changes the original array or creates a separate copy.",
+      "examples": [
+        {
+          "id": "csh9.7-ex1",
+          "language": "csharp",
+          "title": "Assignment copies the reference",
+          "code": "using System;\nusing System.Linq;\nint[] first = { 1, 2, 3 };\nint[] second = first;\nsecond[0] = 99;\nConsole.WriteLine(first[0]);",
+          "expectedOutput": "99",
+          "explanation": "Both variables refer to the same array object, so changing through second is visible through first.",
+          "runnable": true
+        },
+        {
+          "id": "csh9.7-ex2",
+          "language": "csharp",
+          "title": "Clone creates a separate array",
+          "code": "using System;\nusing System.Linq;\nint[] original = { 1, 2, 3 };\nint[] copy = (int[])original.Clone();\ncopy[0] = 99;\nConsole.WriteLine(original[0]);\nConsole.WriteLine(copy[0]);",
+          "expectedOutput": "1\n99",
+          "explanation": "Clone creates a separate array object. This is a shallow copy, which matters when elements are references to mutable objects.",
+          "runnable": true
+        },
+        {
+          "id": "csh9.7-ex3",
+          "language": "csharp",
+          "title": "Copy a selected range",
+          "code": "using System;\nusing System.Linq;\nint[] values = { 10, 20, 30, 40, 50 };\nint[] middle = values[1..4];\nConsole.WriteLine(string.Join(\",\", middle));",
+          "expectedOutput": "20,30,40",
+          "explanation": "The range start is inclusive and the end is exclusive. Array range slicing creates a new array.",
+          "runnable": true
+        },
+        {
+          "id": "csh9.7-ex4",
+          "language": "csharp",
+          "title": "Use Array.Copy",
+          "code": "using System;\nusing System.Linq;\nint[] source = { 2, 4, 6, 8 };\nint[] destination = new int[4];\nArray.Copy(source, destination, source.Length);\nConsole.WriteLine(string.Join(\" \", destination));",
+          "expectedOutput": "2 4 6 8",
+          "explanation": "Array.Copy copies the requested number of elements into the destination array.",
+          "runnable": true
+        },
+        {
+          "id": "csh9.7-ex5",
+          "language": "csharp",
+          "title": "Use Span<T> as a view",
+          "code": "using System;\nusing System.Linq;\nint[] values = { 5, 10, 15, 20 };\nSpan<int> part = values.AsSpan(1, 2);\npart[0] = 99;\nConsole.WriteLine(values[1]);\nConsole.WriteLine(part.Length);",
+          "expectedOutput": "99\n2",
+          "explanation": "The span refers to two elements inside the original array. Updating the span changes the underlying array and does not allocate a new array.",
+          "runnable": true
+        }
+      ]
+    },
+    "practise": {
+      "guidedTask": "Assign one array to a second variable and observe shared changes. Then use Clone and compare the results.",
+      "independentTask": "Create a program that copies a selected range into a new array, modifies a Span<int> over another range and explains which changes affect the original array.",
+      "hints": [
+        "Array variables hold references to array objects.",
+        "Assignment does not clone the array elements.",
+        "Clone and range slicing create new arrays; remember shallow-copy behaviour.",
+        "Array.Copy copies elements into an existing destination.",
+        "AsSpan creates a view over existing memory; changes through the span affect that memory."
+      ],
+      "challenge": "Compare reference assignment, shallow copying and Span<T> views for an array of integers and an array of mutable reference-type objects. Describe which mutations are shared.",
+      "validationCriteria": [
+        "At least five original runnable examples are included with exact expected output.",
+        "All examples compile and execute using .NET SDK 10 and C# 14.",
+        "Each explanation accurately describes indexing, bounds, mutation, ordering or memory-sharing behaviour as applicable.",
+        "Guided and independent practice, progressive hints and a challenge are present.",
+        "At least five topic-specific MCQs have unique IDs and answer explanations.",
+        "practice.playgroundMode remains none."
+      ]
+    }
+  },
+  "practice": {
+    "playgroundMode": "none",
+    "starterCode": "",
+    "resetCode": ""
+  },
+  "assessment": {
+    "questions": [
+      {
+        "id": "csh9.7-q1",
+        "prompt": "What happens when one array variable is assigned to another?",
+        "answer": "The reference is copied, so both variables refer to the same array",
+        "options": [
+          "The reference is copied, so both variables refer to the same array",
+          "A deep copy is always created",
+          "The array is sorted",
+          "The array length doubles"
+        ],
+        "explanation": "Array assignment copies the reference value, not the array contents."
+      },
+      {
+        "id": "csh9.7-q2",
+        "prompt": "What does Array.Clone create?",
+        "answer": "A separate shallow copy of the array",
+        "options": [
+          "A separate shallow copy of the array",
+          "A deep copy of every referenced object",
+          "A span only",
+          "A sorted array"
+        ],
+        "explanation": "Clone creates a new array object but does not recursively clone referenced elements."
+      },
+      {
+        "id": "csh9.7-q3",
+        "prompt": "In values[1..4], which indexes are included?",
+        "answer": "1, 2 and 3",
+        "options": [
+          "1, 2 and 3",
+          "1, 2, 3 and 4",
+          "Only 4",
+          "0, 1, 2 and 3"
+        ],
+        "explanation": "The range start is inclusive and the end is exclusive."
+      },
+      {
+        "id": "csh9.7-q4",
+        "prompt": "What does Span<T> provide?",
+        "answer": "A view over contiguous memory",
+        "options": [
+          "A view over contiguous memory",
+          "A resizable array",
+          "A sorted collection",
+          "A deep-copy operation"
+        ],
+        "explanation": "Span<T> provides a type-safe view over contiguous memory without requiring a new array allocation."
+      },
+      {
+        "id": "csh9.7-q5",
+        "prompt": "If a Span<int> refers to an array segment, what happens when an element is changed through the span?",
+        "answer": "The corresponding array element changes",
+        "options": [
+          "The corresponding array element changes",
+          "A separate array is always changed",
+          "The original array is resized",
+          "The span becomes a List<int>"
+        ],
+        "explanation": "A span is a view over the same underlying memory."
+      }
+    ]
+  }
+}
