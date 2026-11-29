@@ -4,7 +4,7 @@
 - Working branch: `feature/csharp-course-foundation`
 - Release base: `release/v1-frontend`
 - Authoring language: English first; Telugu deferred until English review and technical validation are complete.
-- Status: IN_PROGRESS — 67 English lesson files across CSH1.1–CSH10.8 are registered in the working-branch curriculum index and progress tracker. CSH1–CSH7 (45 lessons) passed C# Validation #144 and Browser Review #1689 on commit `4b996f161c8274b4acaadc90144e8c766e8143ff`. CSH8.1–CSH8.7 passed C# Validation #159 and Browser Review #1695 on commit `ea1b2b303f8f50bdf88b23acf660cde3558c058a` (52 lessons, 260 examples executed and 260 MCQs checked). CSH9.1–CSH9.7 passed C# Validation #181 and Browser Review #1706 on commit `1127a12ebfede9b6fa70fb1a9088d5413fb54522` (59 lessons, 295 examples executed and 295 MCQs checked). CSH10.1–CSH10.8 (8 new draft lessons; 40 examples and 40 MCQs authored) have been added and registered; current-head validation and browser review are pending. All lesson JSON files remain `draft` pending editorial and release approval. W3Schools exercise-by-exercise reconciliation remains open; this is a growing partial course, not the complete roadmap.
+- Status: IN_PROGRESS — 67 English lesson files across CSH1.1–CSH10.8 are registered in the working-branch curriculum index and progress tracker. CSH1–CSH7 (45 lessons) passed C# Validation #144 and Browser Review #1689 on commit `4b996f161c8274b4acaadc90144e8c766e8143ff`. CSH8.1–CSH8.7 passed C# Validation #159 and Browser Review #1695 on commit `ea1b2b303f8f50bdf88b23acf660cde3558c058a` (52 lessons, 260 examples executed and 260 MCQs checked). CSH9.1–CSH9.7 passed C# Validation #181 and Browser Review #1706 on commit `1127a12ebfede9b6fa70fb1a9088d5413fb54522` (59 lessons, 295 examples executed and 295 MCQs checked). CSH10.1–CSH10.8 (8 English draft lessons; 40 examples and 40 MCQs) are registered and technically validated: C# Validation #215 and Browser Review #1721 passed on PR head `e81562f4c7b11a162a7d67c29ea7ab393e007dc3`; the complete 67-lesson suite executed 335 examples and checked 335 MCQs using .NET SDK 10.0.404 / C# 14. Lesson JSON remains `draft` pending editorial/release approval. All lesson JSON files remain `draft` pending editorial and release approval. W3Schools exercise-by-exercise reconciliation remains open; this is a growing partial course, not the complete roadmap.
 - Planned scope: 20 chapters, 148 lesson topics.
 - W3Schools primary coverage baseline: 36 syllabus navigation entries (including HOME) and 53 exercise categories, checked 2026-11-25.
 - Technical reference: Microsoft Learn C# documentation and language specification.
@@ -338,3 +338,12 @@ Lesson status remains `draft` until all required gates are evidenced. Authored, 
 - Browser Review #1685 passed on the same head: 18/18 tests passed; the C# curriculum renderer test iterated CSH1.1–CSH7.6, checked lesson loading, objective/example/MCQ rendering, and `playgroundMode: none`.
 - CSH7.1–CSH7.6 are technically validated. Lesson JSON remains `draft` pending editorial/release approval.
 - The course is still IN_PROGRESS: the roadmap contains 20 modules / 148 planned topics, while only CSH1–CSH7 (45 lessons) are currently authored and indexed. W3Schools exercise-by-exercise reconciliation and remaining modules are incomplete.
+
+
+## CSH10 technical validation — 2026-11-29
+
+- C# Validation #215 PASS on PR head `e81562f4c7b11a162a7d67c29ea7ab393e007dc3`, using .NET SDK `10.0.404` / C# 14. All 67 indexed English lessons passed; 335 examples compiled and executed with exact expected output and 335 MCQs passed.
+- Browser Review #1721 PASS on the same PR head: 18/18 Playwright tests passed. The review opened all 67 CSH1–CSH10 lessons through the curriculum renderer, checked lesson content and the absence of a C# browser playground, and completed keyboard/accessibility checks.
+- CSH10.1–CSH10.8 are technically validated. Their JSON status remains `draft` pending editorial and release approval.
+- PR #266 remains Draft/Open and unmerged. No production deployment has occurred or been authorized.
+- Next authoring batch: CSH11.1–CSH11.8, Object-Oriented Foundations. CSH11–CSH20 and detailed reconciliation of all 53 W3Schools exercise categories remain outstanding.
