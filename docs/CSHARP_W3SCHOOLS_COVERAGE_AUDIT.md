@@ -213,3 +213,12 @@ Each CSH3 lesson currently has five learning objectives, five original runnable 
 - C# Validation #116 and Browser Review #1673 passed on commit `2a75065a5d8e29264460f2931bded32b2f941d63`, covering 39 lessons, 195 compiled/executed examples and 195 MCQs.
 - W3Schools C# Output maps to CSH6.1; C# User Input maps to CSH6.2–CSH6.3. CSH6.4–CSH6.5 remain supplemental .NET console topics.
 - Technical validation is complete for these lesson files; detailed exercise-by-exercise reconciliation and editorial/release approval remain open.
+
+## Latest technical validation — 2026-11-29
+
+- Current C# PR head: `0725610957b4d39fe7f17d7ed6947f60589765e4`.
+- C# Validation workflow run [#139](https://github.com/kharchasaathi/MULTILINGUAL_PROGRAMMING_LEARNING_PLATFORM/actions/runs/46191485719) passed: 45 lessons, 225 examples compiled/executed, 225 MCQs checked with .NET SDK 10.0.404 / C# 14.
+- Browser Review run [#1685](https://github.com/kharchasaathi/MULTILINGUAL_PROGRAMMING_LEARNING_PLATFORM/actions/runs/46191485772) passed 18/18 tests; its C# test iterated all 45 authored lessons from CSH1.1 through CSH7.6 and checked no-browser-playground rendering.
+- This is technical validation of the 45 authored lessons, not completion of the 20-module / 148-topic roadmap.
+- Remaining release work: author and validate CSH8–CSH20; reconcile all 53 W3Schools exercise categories against original CodeSaathi exercises; complete editorial review and release approval. Do not claim full C# syllabus completion until those gates are met.
+- All 45 lesson JSON files remain `draft`; Telugu translation remains deferred under the English-first rule.
