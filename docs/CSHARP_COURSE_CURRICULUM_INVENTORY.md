@@ -4,7 +4,7 @@
 - Working branch: `feature/csharp-course-foundation`
 - Release base: `release/v1-frontend`
 - Authoring language: English first; Telugu deferred until English review and technical validation are complete.
-- Status: IN_PROGRESS — thirty-nine English lesson files (CSH1.1–CSH1.6, CSH2.1–CSH2.6, CSH3.1–CSH3.8, CSH4.1–CSH4.7 and CSH5.1–CSH5.7 and CSH6.1–CSH6.5) are registered in the working-branch curriculum index and progress tracker. C# Validation #105 passed on fa092280aecc89f8f7c36d45f52d87bac3cd45dc for the 27 lessons present at that head (135 examples executed, 135 MCQs checked under .NET 10/C# 14). Browser Review #1666 passed on e656b2a9. C# Validation #111 passed on f02231904819537d9dbd7a4ecdf7f74ba5763fce: 34 lessons, 170 examples executed and 170 MCQs checked under .NET SDK 10.0.404 / C# 14. Browser Review #1670 passed on the same head. CSH6 is newly authored and awaits validation. All lesson files remain draft pending editorial and release approval.
+- Status: IN_PROGRESS — forty-five English lesson files (CSH1.1–CSH1.6, CSH2.1–CSH2.6, CSH3.1–CSH3.8, CSH4.1–CSH4.7 and CSH5.1–CSH5.7 and CSH6.1–CSH6.5) are registered in the working-branch curriculum index and progress tracker. C# Validation #105 passed on fa092280aecc89f8f7c36d45f52d87bac3cd45dc for the 27 lessons present at that head (135 examples executed, 135 MCQs checked under .NET 10/C# 14). Browser Review #1666 passed on e656b2a9. C# Validation #111 passed on f02231904819537d9dbd7a4ecdf7f74ba5763fce: 34 lessons, 170 examples executed and 170 MCQs checked under .NET SDK 10.0.404 / C# 14. Browser Review #1670 passed on the same head. CSH6 is newly authored and awaits validation. All lesson files remain draft pending editorial and release approval.
 - Planned scope: 20 chapters, 148 lesson topics.
 - W3Schools primary coverage baseline: 36 syllabus navigation entries (including HOME) and 53 exercise categories, checked 2026-11-25.
 - Technical reference: Microsoft Learn C# documentation and language specification.
@@ -311,3 +311,9 @@ Lesson status remains `draft` until all required gates are evidenced. Authored, 
 - C# Validation #116 passed on commit `2a75065a5d8e29264460f2931bded32b2f941d63`: 39 lessons, 195 examples compiled/executed and 195 MCQs checked using .NET SDK 10.0.404 / C# 14.
 - Browser Review #1673 passed on the same head and covered the authored CSH1–CSH6 lessons.
 - CSH6.1–CSH6.5 are technically validated; their lesson JSON statuses remain `draft` pending editorial/release approval.
+
+### CSH7 validation evidence — 2026-11-29
+- C# Validation #139 passed on current PR head `0725610957b4d39fe7f17d7ed6947f60589765e4`: all 45 indexed English lessons, 225 examples compiled/executed and 225 MCQs checked using .NET SDK 10.0.404 / C# 14.
+- Browser Review #1685 passed on the same head: 18/18 tests passed; the C# curriculum renderer test iterated CSH1.1–CSH7.6, checked lesson loading, objective/example/MCQ rendering, and `playgroundMode: none`.
+- CSH7.1–CSH7.6 are technically validated. Lesson JSON remains `draft` pending editorial/release approval.
+- The course is still IN_PROGRESS: the roadmap contains 20 modules / 148 planned topics, while only CSH1–CSH7 (45 lessons) are currently authored and indexed. W3Schools exercise-by-exercise reconciliation and remaining modules are incomplete.
