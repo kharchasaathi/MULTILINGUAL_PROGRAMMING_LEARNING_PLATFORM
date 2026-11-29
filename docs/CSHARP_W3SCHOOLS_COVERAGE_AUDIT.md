@@ -33,9 +33,9 @@
 | C# For Loop | https://www.w3schools.com/cs/cs_for_loop.php | CSH8.3;CSH8.4 | Authored lessons passed C# Validation #159 and Browser Review #1695; editorial review and detailed exercise reconciliation remain open. |
 | C# Break/Continue | https://www.w3schools.com/cs/cs_break.php | CSH8.5 | Authored lesson passed C# Validation #159 and Browser Review #1695; editorial review and detailed exercise reconciliation remain open. |
 | C# Arrays | https://www.w3schools.com/cs/cs_arrays.php | CSH9.1;CSH9.2;CSH9.3;CSH9.4;CSH9.5 | Core W3Schools array topic mapped to authored lessons covering fundamentals, element access/update, traversal, search/sort and multidimensional arrays; current-head technical validation pending. |
-| C# Methods | https://www.w3schools.com/cs/cs_methods.php | CSH10.1 | Method declaration and invocation. |
-| C# Method Parameters | https://www.w3schools.com/cs/cs_method_parameters.php | CSH10.2;CSH10.3;CSH10.4 | Parameters, default parameters, return values and named arguments. |
-| C# Method Overloading | https://www.w3schools.com/cs/cs_method_overloading.php | CSH10.5 | Overload signatures and resolution. |
+| C# Methods | https://www.w3schools.com/cs/cs_methods.php | CSH10.1 | Original lesson authored for method declaration, calls and reusable methods; current-head technical and browser validation pending. |
+| C# Method Parameters | https://www.w3schools.com/cs/cs_method_parameters.php | CSH10.2;CSH10.3;CSH10.4;CSH10.6;CSH10.8 | Original lessons authored for parameters/arguments, default and named arguments, return values, ref/out/in and optional-parameter API design; current-head technical and browser validation pending. |
+| C# Method Overloading | https://www.w3schools.com/cs/cs_method_overloading.php | CSH10.5 | Original lesson authored for overload signatures and compile-time resolution; current-head technical and browser validation pending. |
 | C# OOP | https://www.w3schools.com/cs/cs_oop.php | CSH11.1 | Object-oriented principles. |
 | C# Classes/Objects | https://www.w3schools.com/cs/cs_classes.php | CSH11.2;CSH11.3 | Classes, objects, multiple objects and members. |
 | C# Class Members | https://www.w3schools.com/cs/cs_class_members.php | CSH11.3;CSH11.5 | Fields, methods and static members. |
@@ -229,3 +229,10 @@ Each CSH3 lesson currently has five learning objectives, five original runnable 
 - CSH9.6 — Jagged Arrays: original CodeSaathi extension for arrays of unequal-length rows; not counted as a separate W3Schools navigation entry.
 - CSH9.7 — Array Copying, Ranges and Spans Overview: original CodeSaathi extension covering reference assignment, shallow copying, range slicing and Span<T>; not counted as a separate W3Schools navigation entry.
 - Both supplemental lessons remain draft until current-head .NET 10 execution, browser review and editorial review pass.
+
+
+## CSH10 authoring status — 2026-11-29
+
+- CSH10.1–CSH10.8 are registered as original English draft lessons, with 40 runnable examples and 40 topic-specific MCQs.
+- W3Schools core navigation entries for Methods, Method Parameters and Method Overloading are mapped to CSH10.1–CSH10.5; CSH10.6 and CSH10.8 add deeper parameter/API design coverage.
+- Current-head .NET 10 execution, browser review and detailed exercise-by-exercise reconciliation remain pending.
