@@ -6,6 +6,12 @@ STATUS: PLANNING
 CURRENT_STAGE: A  
 NEXT_STAGE: A1
 
+## Active product expansion — Learn, Build, Verify & Earn (2026-12-31)
+
+The owner requested an enduring expansion beyond information-only programming courses: Build Academy with step-by-step projects and exact bidirectional lesson links, a neat image-rich goal-based homepage, a virtual software company with dynamic assignments/client requests/bugs/deadlines/GitHub tasks, fair AI-aware independent skill verification, Developer Skill Passports and Top 100 category rankings, and an integrated real-client freelancing marketplace. The long-term plan covers 20 technical domains, including authorized isolated cybersecurity labs. Preserve all existing courses and the existing 23-language architecture; the historical six-language list below is an earlier planning baseline, not a claim of the currently approved language scope.
+
+**Required continuation reference:** [CodeSaathi — Learn, Build, Verify & Earn Master Plan](CODESAATHI_LEARN_BUILD_VERIFY_EARN_MASTER_PLAN.md). Read it alongside this roadmap and the existing release-branch product specification before future feature work. It defines separate expansion phases EXP-01–EXP-12, visual design requirements, assessment fairness and security gates, and monetization hypotheses. Start with a small Website Development pilot after inspecting the current project. This is a planning decision, not an implementation or release claim; do not overwrite existing courses, bypass CI, incur paid infrastructure costs, or deploy without the required owner approval.
+
 ## Project Goal
 Build a professional programming education platform for:
 1. Responsive Website
