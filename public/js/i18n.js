@@ -4,6 +4,51 @@
   const KEY = "codesaathi.language.v1";
   const SUPPORTED_LOCALES = ["en","te","hi","bn","mr","ta","kn","ml","gu","ur","pa","or","as","ne","brx","doi","ks","kok","mai","mni","sa","sat","sd"];
   const te = {
+      "Learn": "నేర్చుకోండి",
+  "Build": "నిర్మించండి",
+  "Careers": "కెరీర్",
+  "My learning": "నా అభ్యాసం",
+  "All topics": "అన్ని టాపిక్స్",
+  "All courses": "అన్ని కోర్సులు",
+  "Learning plans": "అభ్యాస ప్లాన్లు",
+  "Search": "వెతకండి",
+  "What do you want": "మీరేం",
+  "build?": "నిర్మించాలనుకుంటున్నారు?",
+  "Learn to code with hands-on projects, interactive lessons and playgrounds in your language.": "మీ భాషలో పాఠాలు చదవండి. కోడ్ రాసి, ప్రాజెక్టులు నిర్మిస్తూ నేర్చుకోండి.",
+  "Search courses, projects or topics…": "కోర్సులు, ప్రాజెక్టులు, టాపిక్స్ వెతకండి…",
+  "Popular": "ప్రాచుర్యంలో",
+  "Explore build paths": "ప్రాజెక్ట్ విభాగాలు",
+  "View all 20": "మొత్తం 20 చూడండి",
+  "Learn by language": "ప్రోగ్రామింగ్ కోర్సులు",
+  "All labs": "అన్ని ల్యాబ్‌లు",
+  "Practice & careers": "ప్రాక్టీస్ మరియు కెరీర్",
+  "Career center": "కెరీర్ కేంద్రం",
+  "Mobile Apps": "మొబైల్ యాప్‌లు",
+  "Game Development": "గేమ్ డెవలప్‌మెంట్",
+  "Web Development": "వెబ్ డెవలప్‌మెంట్",
+  "All projects": "అన్ని ప్రాజెక్టులు",
+  "Home": "హోమ్",
+  "Got it": "సరే",
+  "Skill verification": "నైపుణ్య పరీక్ష",
+  "Browse lessons": "పాఠాలు చూడండి",
+  "Coming soon": "త్వరలో",
+  "All": "అన్నీ",
+  "Available": "అందుబాటులో",
+  "Upcoming": "త్వరలో",
+  "Find a lesson by name or ID": "పాఠం పేరు లేదా ID ఇవ్వండి",
+  "No matching lessons.": "సరిపోలే పాఠాలు లేవు.",
+  "What can you build?": "దీనితో ఏం నిర్మించవచ్చు?",
+  "Browse courses": "కోర్సులు చూడండి",
+  "Choose learning language": "నేర్చుకునే భాష ఎంచుకోండి",
+  "Explore topics": "టాపిక్స్ చూడండి",
+  "Contact": "సంప్రదించండి",
+  "Course": "కోర్సు",
+  "Lessons": "పాఠాలు",
+  "Projects": "ప్రాజెక్టులు",
+  "Search results": "శోధన ఫలితాలు",
+  "Find a topic": "టాపిక్ వెతకండి",
+  "Step-by-step path": "దశల వారీగా",
+  "Learn, practise and build in your language.": "మీ భాషలో నేర్చుకోండి, సాధన చేయండి, నిర్మించండి.",
     "Courses":"కోర్సులు","How it works":"ఇది ఎలా పనిచేస్తుంది","Practice":"ప్రాక్టీస్","Language":"భాష",
     "Start learning":"నేర్చుకోవడం ప్రారంభించండి","YOUR JOURNEY INTO TECHNOLOGY STARTS HERE":"సాంకేతిక ప్రపంచంలోకి మీ ప్రయాణం ఇక్కడ ప్రారంభం",
     "Don't just use the web.":"వెబ్‌ను ఉపయోగించడం మాత్రమే కాదు.","Learn to build it.":"వెబ్‌సైట్‌లను నిర్మించడం నేర్చుకోండి.",
@@ -82,7 +127,7 @@
     nodes.forEach(node => {
       if (!originals.has(node)) originals.set(node, node.nodeValue);
       const original = originals.get(node), trimmed = original.trim();
-      let translated = te[trimmed];
+      let translated = Object.hasOwn(te,trimmed) ? te[trimmed] : null;
       if (!translated) {
         translated = trimmed
           .replace(/^(\d+) authored lesson topics · English and Telugu drafts$/, "$1 పాఠ్య అంశాలు · English, తెలుగు పాఠ్యాలు")
@@ -149,7 +194,7 @@
         if (node.nodeType === Node.TEXT_NODE) {
           if (!originals.has(node)) originals.set(node,node.nodeValue);
           const original = originals.get(node), trimmed = original.trim();
-          let translated = te[trimmed];
+          let translated = Object.hasOwn(te,trimmed) ? te[trimmed] : null;
           if (!translated) {
             translated = trimmed
               .replace(/^(\d+) authored lesson topics · English and Telugu drafts$/, "$1 పాఠ్య అంశాలు · English, తెలుగు పాఠ్యాలు")

@@ -28,7 +28,7 @@
     progress[topicId] = { completed: true, completedAt: new Date().toISOString() };
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch {}
   };
-  const topicsFor = (courseId) => index.topics.filter(item => item.courseId === courseId);
+  const topicsFor = (courseId) => index.topics.filter(item => item.courseId === courseId).sort((a,b) => a.topicId.localeCompare(b.topicId, "en", {numeric:true}));
   const courseNames = {
     foundation: ["Programming Foundations", "CORE CONCEPTS", "Understand computers, programs and problem-solving before writing code.", "F"],
     html: ["HTML", "STRUCTURE", "Build meaningful, accessible document structure for the web.", "HTML"],
@@ -44,28 +44,23 @@
   function renderCourseCards() {
     const grid = $("#courseGrid");
     if (!grid) return;
-    grid.replaceChildren();
     const progress = readProgress();
-    index.courses.forEach(courseId => {
-      const meta = courseNames[courseId];
+    const each = index.courses.map(courseId => {
+      const meta = courseNames[courseId] || [courseId];
       const items = topicsFor(courseId);
       const completed = items.filter(item => progress[item.topicId]?.completed).length;
-      const card = text("article", "course-card");
-      const top = text("div", "course-top");
-      top.append(text("span", "course-icon " + (courseId === "html" ? "icon-html" : courseId === "css" ? "icon-css" : courseId === "c" ? "icon-c" : ""), meta[3]));
-      top.append(text("span", "course-number", String(items.length).padStart(2, "0") + " TOPICS"));
-      card.append(top, text("h3", "", meta[0]), text("p", "", meta[2]));
-      const metaLine = text("div", "course-meta", courseId === "c" || courseId === "cpp" || courseId === "sql" || courseId === "java" ? items.length + " authored English lesson drafts · Telugu translation pending" : items.length + " authored lesson topics · English and Telugu drafts");
-      card.append(metaLine);
-      const footer = text("div", "course-footer");
-      footer.append(text("span", "course-price", "FREE PREVIEW"));
-      const button = text("button", "course-open", "Explore curriculum ↗");
+      const button = text('button', 'course-card cs-course');
       button.type = "button";
+      button.dataset.courseNav = courseId;
       button.dataset.curriculumCourse = courseId;
-      footer.append(button);
-      card.append(footer, text("small", "progress-note", completed + " of " + items.length + " completed"));
-      grid.append(card);
+      const icon = text("span", "cs-glyph", meta[3]);
+      icon.setAttribute("aria-hidden", "true");
+      const name = text("span");
+      name.append(text("strong", "", meta[0]), text("small", "", completed ? completed + " of " + items.length + " completed" : items.length + " lessons"));
+      button.append(icon, name, text("span", "cs-go", "↗"));
+      return button;
     });
+    grid.replaceChildren(...each);
   }
 
   function showCourse(courseId) {
@@ -88,6 +83,30 @@
       container.append(compilerLink);
       container.append(text("p", "c-compiler-note", "Compile and run C examples in a separate browser-based Clang environment. The first visit downloads the compiler toolchain."));
     }
+    const finder = text('input', 'cs-field');
+    finder.type = 'search';
+    finder.placeholder = 'Find a lesson by name or ID';
+    finder.setAttribute('aria-label', finder.placeholder);
+    const empty = text('p', '', 'No matching lessons.');
+    empty.hidden = true;
+    finder.addEventListener('input', () => {
+      const q = finder.value.toLowerCase().trim();
+      let matches = 0;
+      container.querySelectorAll('.curriculum-module').forEach(group => {
+        let visible = false;
+        group.querySelectorAll('button').forEach(b => {
+          b.hidden = !b.textContent.toLowerCase().includes(q);
+          if (!b.hidden) { visible = true; matches++; }
+        });
+        group.hidden = !visible;
+      });
+      empty.hidden = matches > 0;
+    });
+    container.append(finder, empty);
+    const more = text('a', 'cs-text-link', 'Full topic list · including upcoming topics →');
+    more.href = '#course/' + courseId;
+    more.addEventListener('click', () => $('#lessonDialog').close());
+    container.append(more);
     const completed = readProgress();
     const modules = new Map();
     topics.forEach(topic => {
@@ -105,7 +124,7 @@
       section.append(text("h3", "", moduleId + " · " + moduleTopics.length + " topics"));
       const list = text("div", "curriculum-topic-list");
       moduleTopics.forEach(topic => {
-        const button = text("button", "curriculum-topic-button", (completed[topic.topicId]?.completed ? "✓ " : "○ ") + (topic.title || topic.topicId));
+        const button = text("button", "curriculum-topic-button", (completed[topic.topicId]?.completed ? "✓ " : "") + topic.topicId + " · " + (topic.title || topic.topicId));
         button.type = "button";
         button.dataset.topicId = topic.topicId;
         button.addEventListener("click", () => loadTopic(topic));
@@ -114,7 +133,9 @@
       section.append(list);
       container.append(section);
     });
-    $("#lessonDialog").showModal();
+    const dialog = $("#lessonDialog");
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
   }
 
   async function loadTopic(topic) {
@@ -125,7 +146,8 @@
     const path = requestedPath || topic.languages.en;
     const sequence = ++loadSequence;
     if (!path) {
-      container.replaceChildren(text("p", "curriculum-error", "This lesson has not been authored in the selected language yet."));
+      window.CodeSaathiAcademy?.soon(topic.title);
+      showCourse(topic.courseId);
       return;
     }
     const loading = text("p", "curriculum-loading", "Loading " + topic.topicId + "…");
@@ -143,7 +165,16 @@
       renderLesson(lesson, actualLanguage !== language);
     } catch (error) {
       if (sequence !== loadSequence) return;
-      container.replaceChildren(text("p", "curriculum-error", "Could not load this lesson (" + topic.topicId + "). Please retry. " + error.message));
+      const back = text("button", "curriculum-back", "← Back to lessons");
+      back.addEventListener("click", () => showCourse(topic.courseId));
+      container.replaceChildren(back);
+      if (error.message === 'HTTP 404') {
+        window.CodeSaathiAcademy?.soon(topic.title);
+      } else {
+        const retry = text("button", "curriculum-back", "Retry");
+        retry.addEventListener("click", () => loadTopic(topic));
+        container.append(text("p", "curriculum-error", "Could not load this lesson (" + topic.topicId + "). Check your connection and try again."), retry);
+      }
     }
   }
 
@@ -278,10 +309,13 @@ const link = $(".lesson-practice-link", container);
           }
         }
         $("#lessonDialog")?.close();
-        $("#practice")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        if ($("#homePanel")?.hidden) location.hash = "practice";
+        else $("#practice")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
       link.textContent = code ? "Load this lesson's starter code in the playground" : "Open the practice area";
     }
+    window.CodeSaathiAcademy?.related(lesson.topicId, container);
+    $('#lessonDialog').scrollTop = 0;
     container.scrollTop = 0;
   }
 
@@ -294,6 +328,14 @@ const link = $(".lesson-practice-link", container);
       index = await response.json();
       if (index.version !== 1 || !Array.isArray(index.topics)) throw new Error("Unsupported curriculum index version.");
       renderCourseCards();
+      const dialog = $("#lessonDialog");
+      dialog.addEventListener("close", () => {
+        if (dialog.open) return;
+        loadSequence++;
+        document.querySelectorAll("[data-course-nav]").forEach(el => {
+          el.removeAttribute("aria-current"); el.classList.remove("is-active");
+        });
+      });
       const subjectNavigation = $("#subjectNavigation");
       subjectNavigation?.addEventListener("click", event => {
         const button = event.target.closest("[data-course-nav]");
@@ -307,6 +349,12 @@ const link = $(".lesson-practice-link", container);
         event.stopImmediatePropagation();
         showCourse(button.dataset.curriculumCourse);
       }, true);
+      return {index, showCourse, readProgress, openLesson(topic) {
+        activeCourse = topic.courseId;
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
+        loadTopic(topic);
+      }};
     } catch (error) {
       console.error("CodeSaathi curriculum could not initialize:", error);
       const notice = text("p", "curriculum-error", "The curriculum could not be loaded. Check your connection and reload the page to try again.");
@@ -314,5 +362,5 @@ const link = $(".lesson-practice-link", container);
       document.querySelectorAll("[data-course-nav]").forEach(button => { button.disabled = true; });
     }
   }
-  init();
+  window.CodeSaathiCourses = init();
 })();

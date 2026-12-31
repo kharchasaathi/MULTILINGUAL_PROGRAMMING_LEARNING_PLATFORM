@@ -1,6 +1,9 @@
-const CACHE_NAME = "codesaathi-v12";
-const APP_SHELL = ["/", "/index.html", "/c-compiler.html", "/sql-playground.html", "/java-playground.html", "/js/java-playground.js", "/styles.css", "/app.js", "/js/i18n.js", "/js/lessons/lesson-template.js", "/js/lessons/curriculum-loader.js", "/content/curriculum-index.json", "/manifest.webmanifest", "/icon.svg"];
-const NETWORK_FIRST = new Set(APP_SHELL);
+const CACHE_NAME = "codesaathi-v13-academy";
+const APP_SHELL = ["/", "/index.html", "/c-compiler.html", "/sql-playground.html", "/java-playground.html", "/js/java-playground.js", "/styles.css", "/app.js", "/js/i18n.js?v=academy1", "/js/lessons/lesson-template.js", "/js/lessons/curriculum-loader.js?v=academy1", "/content/curriculum-index.json", "/manifest.webmanifest", "/icon.svg",
+  "/academy.css", "/js/academy.js", "/content/topic-catalogue.json",
+  "/content/build-paths.json", "/art/icons.svg", "/art/code-studio.webp",
+  ...Array.from({length:24}, (_, i) => "/art/track-" + (i + 1) + ".webp")];
+const NETWORK_FIRST = new Set(APP_SHELL.map(path => path.split("?")[0]));
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
@@ -8,7 +11,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith("codesaathi-") && key !== CACHE_NAME).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -24,11 +27,11 @@ self.addEventListener("fetch", event => {
           const copy = response.clone();
           const cache = await caches.open(CACHE_NAME);
           await cache.put(event.request, copy);
-          if (url.pathname === "/") await cache.put("/index.html", copy.clone());
+          if (url.pathname === "/") await cache.put("/index.html", response.clone());
         }
         return response;
       } catch (error) {
-        const cached = await caches.match(event.request) || await caches.match("/index.html");
+        const cached = await caches.match(event.request) || (event.request.mode === "navigate" && await caches.match("/index.html"));
         if (cached) return cached;
         throw error;
       }
@@ -41,5 +44,5 @@ self.addEventListener("fetch", event => {
       caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
     }
     return response;
-  }).catch(() => caches.match("/index.html"))));
+  })));
 });
