@@ -16,8 +16,8 @@
     if (!response.ok) throw Error(path);
     return response.json();
   };
-  const primaryNames = {foundation:"Programming Foundations",html:"HTML",css:"CSS",javascript:"JavaScript",c:"C",cpp:"C++",python:"Python",sql:"SQL",java:"Java"};
-  const names = {html:"Web design",css:"Web design",javascript:"JavaScript & UI",sql:"Backend & databases"};
+  const primaryNames = {integrated:"Integrated Web Projects","web-platform":"Web Platform",foundation:"Programming Foundations",html:"HTML",css:"CSS",javascript:"JavaScript",c:"C",cpp:"C++",python:"Python",sql:"SQL",java:"Java"};
+  const names = {integrated:"Web design","web-platform":"Web design",html:"Web design",css:"Web design",javascript:"JavaScript & UI",sql:"Backend & databases"};
   const homeLinks = ["","home","main","goals","courses","how","practice"];
   const features = [
     ["Virtual Software Company","company","BriefcaseBusiness"],["Bug Hunting Arena","bugs","Puzzle"],
@@ -101,12 +101,16 @@
   });
   function buildIndex(list,builds){
     const sections=new Map(list.map(c=>[c.id,c]));
-    for(const id of api.index.courses){
+    // A few legacy subjects have lesson records without a landing-page card.
+    // Group both spellings for navigation while preserving the stored topic paths.
+    const keyFor=id=>id==="web_platform"?"web-platform":id;
+    const indexed=new Set([...api.index.courses,...api.index.topics.map(t=>keyFor(t.courseId))]);
+    for(const id of indexed){
       const course={...sections.get(id),id,title:primaryNames[id]||id,group:names[id]||"Programming",sections:sections.get(id)?.sections||{},actual:[]};
       courses.set(id,course);
     }
     for(const t of api.index.topics){
-      const c=courses.get(t.courseId);
+      const c=courses.get(keyFor(t.courseId));
       if(c&&t.languages?.en){c.actual.push(t);lessons.set(t.topicId,t);}
     }
     for(const c of list)if(!courses.has(c.id))courses.set(c.id,{...c,actual:[]});
@@ -129,7 +133,7 @@
     }
     paths=builds;
     const add=r=>records.push({...r,n:records.length,key:normalize(r.title),hay:normalize([r.title,r.lesson,r.meta,r.terms].filter(Boolean).join(" "))});
-    for(const c of courses.values())add({title:c.title,meta:c.group+" · "+number(c.rows.length)+" topics",dest:"course/"+c.id,kind:"Course",terms:c.id+" "+({csharp:"C Sharp .NET",cpp:"cpp",dsa:"Data structures and algorithms",javascript:"JS",react:"React.js",vue:"Vue.js",cybersecurity:"Ethical hacking Cyber Security",python:"py"}[c.id]||"")});
+    for(const c of courses.values())add({title:c.title,meta:c.group+" · "+number(c.rows.length)+" topics",dest:"course/"+c.id,kind:"Course",terms:c.id+" "+({"aws-ml":"Math for machine learning",csharp:"C Sharp .NET",cpp:"cpp",dsa:"Data structures and algorithms",javascript:"JS",react:"React.js",vue:"Vue.js",cybersecurity:"Ethical hacking Cyber Security",python:"py"}[c.id]||"")});
     for(const p of paths){
       routes.set(p.id,p);
       add({title:p.title,meta:p.stack,kind:"Build path",dest:"build/"+p.id,terms:p.topics.flat(2).join(" ")});
@@ -145,7 +149,7 @@
     const buckets=[[],[],[],[],[],[]];
     for(const r of records){
       if(!words.every(w=>r.hay.includes(w)))continue;
-      const exact=r.key===key||r.lesson?.toLowerCase()===key;
+      const exact=r.key===key||r.lesson?.toLowerCase()===key||(r.kind==="Course"&&({js:"JavaScript",py:"Python",cpp:"C++","c sharp":"C#","math for machine learning":"Math for ML"})[key]===r.title);
       const starts=r.key.startsWith(key);
       buckets[exact?0:starts&&r.kind!=="Upcoming"?1:starts?2:r.key.includes(key)?3:r.kind==="Upcoming"?5:4].push(r);
     }
@@ -434,7 +438,7 @@
     if(!a)throw Error("Missing curriculum");
     api=a;buildIndex(topics,builds);ready=true;
     $("#morePaths").innerHTML=paths.slice(4).map(pathCard).join("");
-    $("#homeCourses").innerHTML=[...courses.values()].filter(c=>!c.actual.length).map(c=>`<a href="#course/${c.id}" class="cs-tag">${esc(c.title)}</a>`).join("");
+    $("#homeCourses").innerHTML=[...courses.values()].filter(c=>!api.index.courses.includes(c.id)).map(c=>`<a href="#course/${c.id}" class="cs-tag">${esc(c.title)}</a>`).join("");
     $("#homeFeatures").innerHTML=directory(["bugs","audit","competitions","mentors","institutions","plans"]);
     if(!homeLinks.includes(location.hash.slice(1)))render();
     if(!suggestions.hidden)suggest();

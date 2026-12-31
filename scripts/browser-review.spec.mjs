@@ -557,6 +557,16 @@ for (const width of [360, 1440]) {
     await page.locator(".cs-quick a[href='#curriculum']").click();
     await expect(page.locator(".cs-inventory").first()).toBeVisible();
     expect(await page.locator(".cs-inventory").count()).toBeGreaterThan(80);
+    const indexed = await page.evaluate(async () => (await (await fetch("/content/curriculum-index.json")).json()).topics);
+    await page.locator("#expandAll").click();
+    await expect.poll(() => page.locator("#inventoryResults [data-lesson]").evaluateAll(
+      els => new Set(els.map(e => e.dataset.lesson)).size
+    ), {timeout:15000}).toEqual(new Set(indexed.map(t=>t.topicId)).size);
+    await page.locator("#courseFilter").selectOption("web-platform");
+    await page.locator("#inventorySearch").fill("W2.2");
+    await page.locator('#inventoryResults [data-lesson="W2.2"]').click();
+    await expect(page.locator("#lessonDialog .lesson-template-title")).toContainText("W2.2");
+    await page.locator("#closeLesson").click();
     await page.locator("#courseFilter").selectOption("react");
     await page.locator("#inventorySearch").fill("useState");
     await page.locator("#inventoryResults [data-soon]").first().click();

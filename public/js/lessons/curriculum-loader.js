@@ -28,8 +28,11 @@
     progress[topicId] = { completed: true, completedAt: new Date().toISOString() };
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch {}
   };
-  const topicsFor = (courseId) => index.topics.filter(item => item.courseId === courseId).sort((a,b) => a.topicId.localeCompare(b.topicId, "en", {numeric:true}));
+  const courseKey = id => id === "web_platform" ? "web-platform" : id;
+  const topicsFor = (courseId) => index.topics.filter(item => courseKey(item.courseId) === courseKey(courseId)).sort((a,b) => a.topicId.localeCompare(b.topicId, "en", {numeric:true}));
   const courseNames = {
+    integrated: ["Integrated Web Projects", "PROJECTS", "Combine web technologies in a practical project.", "P"],
+    "web-platform": ["Web Platform", "WEB FUNDAMENTALS", "Explore web standards, browsers and accessibility.", "W"],
     foundation: ["Programming Foundations", "CORE CONCEPTS", "Understand computers, programs and problem-solving before writing code.", "F"],
     html: ["HTML", "STRUCTURE", "Build meaningful, accessible document structure for the web.", "HTML"],
     css: ["CSS", "PRESENTATION", "Control layout, typography, colour and responsive design.", "CSS"],
@@ -65,6 +68,7 @@
 
   function showCourse(courseId) {
     loadSequence += 1;
+    courseId = courseKey(courseId);
     activeCourse = courseId;
     const meta = courseNames[courseId];
     const topics = topicsFor(courseId);
@@ -350,7 +354,7 @@ const link = $(".lesson-practice-link", container);
         showCourse(button.dataset.curriculumCourse);
       }, true);
       return {index, showCourse, readProgress, openLesson(topic) {
-        activeCourse = topic.courseId;
+        activeCourse = courseKey(topic.courseId);
         if (!dialog.open) dialog.showModal();
         dialog.scrollTop = 0;
         loadTopic(topic);
