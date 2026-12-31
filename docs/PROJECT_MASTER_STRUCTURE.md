@@ -1,5 +1,7 @@
 # Programming Learning Structure — Master Project Roadmap
 
+> **Current canonical roadmap (31 Dec 2026):** [CodeSaathi Unified Master Roadmap](CODESAATHI_UNIFIED_MASTER_ROADMAP.md). It consolidates the earlier phase/task IDs, live evidence, content expansion, Build/Verify/Earn and the owner's ₹50/month, 3-day trial decision. Treat older prices and status snapshots below as historical; use the unified roadmap for active work. No payment or AI service is activated by this note.
+
 PROJECT_NAME: MULTILINGUAL_PROGRAMMING_LEARNING_PLATFORM  
 VERSION: 1.0  
 STATUS: PLANNING  

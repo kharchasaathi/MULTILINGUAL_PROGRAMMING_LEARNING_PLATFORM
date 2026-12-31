@@ -1,5 +1,7 @@
 # CodeSaathi — Learn, Build, Verify & Earn
 
+> **Current canonical roadmap (31 Dec 2026):** [CodeSaathi Unified Master Roadmap](CODESAATHI_UNIFIED_MASTER_ROADMAP.md). It consolidates the earlier phase/task IDs, live evidence, content expansion, Build/Verify/Earn and the owner's ₹50/month, 3-day trial decision. Treat older prices and status snapshots below as historical; use the unified roadmap for active work. No payment or AI service is activated by this note.
+
 **Version:** 1.0 | **Recorded:** 2026-12-31  
 **Status:** Owner-requested strategic direction; implementation roadmap, not proof of implemented features  
 **Repository:** `kharchasaathi/MULTILINGUAL_PROGRAMMING_LEARNING_PLATFORM`  
