@@ -1,9 +1,10 @@
-const CACHE_NAME = "codesaathi-v13-academy";
+const CACHE_NAME = "codesaathi-v13";
 const APP_SHELL = ["/", "/index.html", "/c-compiler.html", "/sql-playground.html", "/java-playground.html", "/js/java-playground.js", "/styles.css", "/app.js", "/js/i18n.js?v=academy1", "/js/lessons/lesson-template.js", "/js/lessons/curriculum-loader.js?v=academy1", "/content/curriculum-index.json", "/manifest.webmanifest", "/icon.svg",
   "/academy.css", "/js/academy.js", "/content/topic-catalogue.json",
   "/content/build-paths.json", "/art/icons.svg", "/art/code-studio.webp",
   ...Array.from({length:24}, (_, i) => "/art/track-" + (i + 1) + ".webp")];
-const NETWORK_FIRST = new Set(APP_SHELL.map(path => path.split("?")[0]));
+const NETWORK_FIRST = new Set(APP_SHELL);
+for (const asset of APP_SHELL) NETWORK_FIRST.add(asset.split("?")[0]);
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
