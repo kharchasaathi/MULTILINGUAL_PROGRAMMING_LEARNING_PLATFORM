@@ -538,3 +538,60 @@ test("Java lesson practice link opens Java Playground with its first example", a
   await expect(playground.locator("#javaCode")).toHaveValue(expected);
   await playground.close();
 });
+
+for (const width of [360, 1440]) {
+  test("Academy homepage, planned topics and linked lessons at " + width, async ({ page }) => {
+    test.setTimeout(90000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.setViewportSize({ width, height: 840 });
+    await page.goto(baseURL, { waitUntil:"domcontentloaded" });
+    await waitForCurriculum(page);
+    const fits = async () => {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    };
+    await expect(page.locator(".cs-quick a")).toHaveCount(8);
+    await expect(page.locator("#goals .cs-path")).toHaveCount(20);
+    await expect.poll(() => page.locator(".cs-hero-art").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await fits();
+    await page.locator(".cs-quick a[href='#curriculum']").click();
+    await expect(page.locator(".cs-inventory").first()).toBeVisible();
+    expect(await page.locator(".cs-inventory").count()).toBeGreaterThan(80);
+    const indexed = await page.evaluate(async () => (await (await fetch("/content/curriculum-index.json")).json()).topics);
+    await page.locator("#expandAll").click();
+    await expect.poll(() => page.locator("#inventoryResults [data-lesson]").evaluateAll(
+      els => new Set(els.map(e => e.dataset.lesson)).size
+    ), {timeout:15000}).toEqual(new Set(indexed.map(t=>t.topicId)).size);
+    await page.locator("#courseFilter").selectOption("web-platform");
+    await page.locator("#inventorySearch").fill("W2.2");
+    await page.locator('#inventoryResults [data-lesson="W2.2"]').click();
+    await expect(page.locator("#lessonDialog .lesson-template-title")).toContainText("W2.2");
+    await page.locator("#closeLesson").click();
+    await page.locator("#courseFilter").selectOption("react");
+    await page.locator("#inventorySearch").fill("useState");
+    await page.locator("#inventoryResults [data-soon]").first().click();
+    await expect(page.locator("#soonMessage")).toHaveText("ఈ టాపిక్ త్వరలో add చేయబడుతుంది");
+    await page.locator("#coming .cs-btn").click();
+    await expect(page.locator("#coming")).not.toBeVisible();
+    await fits();
+    await page.locator(".cs-bar .cs-brand").click();
+    await page.locator(".cs-quick a[href='#build']").click();
+    await expect(page.locator("#buildGallery .cs-path")).toHaveCount(20);
+    await page.locator("#buildGallery a[href='#build/web']").click();
+    await page.locator('#view [data-lesson="J8.6"]').click();
+    await expect(page.locator("#lessonDialog .lesson-template-title")).toContainText("J8.6");
+    await expect(page.locator("#lessonDialog .cs-related a").first()).toBeVisible();
+    await page.locator("#closeLesson").click();
+    await fits();
+    await page.locator(".cs-bar .cs-brand").click();
+    await page.locator("#query").fill("useState");
+    await page.locator("#suggestions .cs-result").first().click();
+    await expect(page.locator("#coming")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.locator("#languageSelect").selectOption("te");
+    await expect(page.locator("html")).toHaveAttribute("lang","te");
+    await fits();
+    expect(errors).toEqual([]);
+  });
+}
+
